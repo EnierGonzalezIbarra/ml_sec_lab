@@ -1,0 +1,76 @@
+{
+  "interfaces": [
+    {
+      "ipv4": "100.64.0.22/28",
+      "pool": "core",
+      "linkindex": 7,
+      "role": "stub",
+      "type": "lan",
+      "bridge": "topologies_7",
+      "name": "sensor -> fwstub",
+      "ifindex": 1,
+      "ifname": "eth1",
+      "mtu": 1500,
+      "neighbors": [
+        {
+          "ipv4": "100.64.0.21/28",
+          "ifname": "eth4",
+          "node": "fwstub"
+        }
+      ]
+    }
+  ],
+  "clab": {
+    "kind": "linux",
+    "config_templates": [
+      {
+        "source": "initial",
+        "target": "",
+        "mode": "ns"
+      },
+      {
+        "source": "routing",
+        "target": "",
+        "mode": "ns"
+      },
+      {
+        "source": "hosts",
+        "target": "/etc/hosts",
+        "mode": "shared"
+      }
+    ],
+    "binds": [
+      {
+        "target": "/etc/hosts",
+        "source": "node_files/-shared-hosts",
+        "mode": "ro"
+      }
+    ]
+  },
+  "box": "python:3.12-slim",
+  "role": "host",
+  "mtu": 1500,
+  "_node_config": {
+    "initial": ":ns",
+    "routing": ":ns"
+  },
+  "af": {
+    "ipv4": true
+  },
+  "mgmt": {
+    "ifname": "eth0",
+    "mac": "ca:fe:00:06:00:00",
+    "ipv4": "192.168.121.106"
+  },
+  "hostname": "clab-topologies-sensor",
+  "routing": {
+    "static": []
+  },
+  "module": [
+    "routing"
+  ],
+  "netlab_ansible_skip_module": [
+    "initial",
+    "routing"
+  ]
+}

@@ -1,4 +1,6 @@
 # Dependencias de herramientas (la imagen del sensor tiene las suyas, versionadas aparte)
+# netlab de ipSpace: paquete PyPI "netsim-tools" (el "netlab" de PyPI es otro proyecto)
+netsim-tools>=26.4
 nfstream>=6.5
 scapy>=2.6
 numpy

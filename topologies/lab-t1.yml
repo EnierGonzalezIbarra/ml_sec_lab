@@ -1,0 +1,53 @@
+# lab-t1: esqueleto de red (AG1-T1) — nodos linux + stubs de reenvío.
+# fwstub sustituye a OPNsense en esta fase con las MISMAS posiciones de
+# interfaz (wan/dmz/lan/mgmt) para que el cambio a la VM no altere el cableado.
+# NAT/CGNAT y servicios reales llegan en AG-2/AG-3; aquí solo validamos la
+# matriz de conectividad (TI-01).
+#
+# Lecciones (2026-11-20):
+# - TODO enlace necesita pool explícito: los enlaces sin pool roban subredes
+#   de otros pools y colisionan con lan/.
+# - clab usa puentes del host (no redes docker): las IPs de laboratorio se
+#   leen dentro del contenedor con `ip -j -4 addr` (por eso kali/sensor/db
+#   llevan iproute2 en lab_up.py).
+#
+# Validar siempre con: .venv/bin/netlab create topologies/lab-t1.yml
+
+defaults:
+  device: linux
+  provider: clab
+  # atributos clab que netlab debe dejar pasar al nodo (plan v5 §7)
+  providers.clab.attributes.node._keys:
+    env:
+    memory:
+    cpu:
+    privileged:
+
+addressing:
+  wan:  {ipv4: 203.0.113.0/24, prefix: 28}
+  dmz:  {ipv4: 172.16.10.0/24, prefix: 28}
+  lan:  {ipv4: 10.10.0.0/24, prefix: 28}
+  ext:  {ipv4: 198.51.100.0/24, prefix: 28}
+  core: {ipv4: 100.64.0.0/24, prefix: 28}   # enlaces troncales sin NAT (RFC 6598)
+
+nodes:
+  isp:    {device: frr}
+  cgnat:  {device: linux}                        # stub: masquerade en AG-2
+  kali:   {device: linux, image: kalilinux/kali-rolling}  # 'kalilinux/rolling' NO existe en Docker Hub; rutas estáticas en lab_up.py
+  usr_ext: {device: linux}
+  fwstub: {device: linux}                        # stub de OPNsense (misma posición de interfaces)
+  sensor: {device: linux, image: python:3.12-slim}  # placeholder; imagen real en AG-4
+  web:    {device: linux, image: nginx:alpine}
+  dns:    {device: linux, image: internetsystemsconsortium/bind9:9.18}
+  db:     {device: linux, image: postgres:16, clab: {env: {POSTGRES_PASSWORD: lab}}}
+  cli1:   {device: linux}                        # clientes LAN
+  cli2:   {device: linux}
+
+links:
+- {cgnat: , kali: , pool: ext}
+- {cgnat: , usr_ext: , pool: ext}
+- {cgnat: , isp: , pool: core}
+- {isp: , fwstub: , pool: wan}
+- {fwstub: , web: , dns: , db: , pool: dmz}
+- {fwstub: , cli1: , cli2: , pool: lan}
+- {fwstub: , sensor: , pool: core}             # gestión: API y syslog

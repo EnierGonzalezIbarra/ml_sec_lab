@@ -1,0 +1,216 @@
+{
+  "interfaces": [
+    {
+      "ipv4": "203.0.113.5/28",
+      "pool": "wan",
+      "linkindex": 4,
+      "role": "stub",
+      "type": "lan",
+      "bridge": "topologies_4",
+      "name": "fwstub -> isp",
+      "ifindex": 1,
+      "ifname": "eth1",
+      "mtu": 1500,
+      "neighbors": [
+        {
+          "ipv4": "203.0.113.1/28",
+          "ifname": "eth2",
+          "node": "isp"
+        }
+      ],
+      "gateway": {
+        "ipv4": "203.0.113.1/28"
+      }
+    },
+    {
+      "ipv4": "172.16.10.5/28",
+      "pool": "dmz",
+      "linkindex": 5,
+      "role": "stub",
+      "type": "lan",
+      "bridge": "topologies_5",
+      "name": "fwstub -> [web,dns,db]",
+      "ifindex": 2,
+      "ifname": "eth2",
+      "mtu": 1500,
+      "neighbors": [
+        {
+          "ipv4": "172.16.10.7/28",
+          "ifname": "eth1",
+          "node": "web"
+        },
+        {
+          "ipv4": "172.16.10.8/28",
+          "ifname": "eth1",
+          "node": "dns"
+        },
+        {
+          "ipv4": "172.16.10.9/28",
+          "ifname": "eth1",
+          "node": "db"
+        }
+      ]
+    },
+    {
+      "ipv4": "10.10.0.5/28",
+      "pool": "lan",
+      "linkindex": 6,
+      "role": "stub",
+      "type": "lan",
+      "bridge": "topologies_6",
+      "name": "fwstub -> [cli1,cli2]",
+      "ifindex": 3,
+      "ifname": "eth3",
+      "mtu": 1500,
+      "neighbors": [
+        {
+          "ipv4": "10.10.0.10/28",
+          "ifname": "eth1",
+          "node": "cli1"
+        },
+        {
+          "ipv4": "10.10.0.11/28",
+          "ifname": "eth1",
+          "node": "cli2"
+        }
+      ]
+    },
+    {
+      "ipv4": "100.64.0.21/28",
+      "pool": "core",
+      "linkindex": 7,
+      "role": "stub",
+      "type": "lan",
+      "bridge": "topologies_7",
+      "name": "fwstub -> sensor",
+      "ifindex": 4,
+      "ifname": "eth4",
+      "mtu": 1500,
+      "neighbors": [
+        {
+          "ipv4": "100.64.0.22/28",
+          "ifname": "eth1",
+          "node": "sensor"
+        }
+      ]
+    }
+  ],
+  "clab": {
+    "kind": "linux",
+    "config_templates": [
+      {
+        "source": "initial",
+        "target": "",
+        "mode": "ns"
+      },
+      {
+        "source": "routing",
+        "target": "",
+        "mode": "ns"
+      },
+      {
+        "source": "hosts",
+        "target": "/etc/hosts",
+        "mode": "shared"
+      }
+    ],
+    "binds": [
+      {
+        "target": "/etc/hosts",
+        "source": "node_files/-shared-hosts",
+        "mode": "ro"
+      }
+    ]
+  },
+  "box": "python:3.13-alpine",
+  "role": "host",
+  "mtu": 1500,
+  "_node_config": {
+    "initial": ":ns",
+    "routing": ":ns"
+  },
+  "af": {
+    "ipv4": true
+  },
+  "mgmt": {
+    "ifname": "eth0",
+    "mac": "ca:fe:00:05:00:00",
+    "ipv4": "192.168.121.105"
+  },
+  "hostname": "clab-topologies-fwstub",
+  "routing": {
+    "static": [
+      {
+        "ipv4": "10.10.0.0/24",
+        "nexthop": {
+          "ipv4": "203.0.113.1",
+          "intf": "eth1",
+          "idx": 0
+        }
+      },
+      {
+        "ipv4": "10.0.0.0/24",
+        "nexthop": {
+          "ipv4": "203.0.113.1",
+          "intf": "eth1",
+          "idx": 0
+        }
+      },
+      {
+        "ipv4": "10.1.0.0/16",
+        "nexthop": {
+          "ipv4": "203.0.113.1",
+          "intf": "eth1",
+          "idx": 0
+        }
+      },
+      {
+        "ipv4": "10.2.0.0/24",
+        "nexthop": {
+          "ipv4": "203.0.113.1",
+          "intf": "eth1",
+          "idx": 0
+        }
+      },
+      {
+        "ipv4": "203.0.113.0/24",
+        "nexthop": {
+          "ipv4": "203.0.113.1",
+          "intf": "eth1",
+          "idx": 0
+        }
+      },
+      {
+        "ipv4": "172.16.10.0/24",
+        "nexthop": {
+          "ipv4": "203.0.113.1",
+          "intf": "eth1",
+          "idx": 0
+        }
+      },
+      {
+        "ipv4": "198.51.100.0/24",
+        "nexthop": {
+          "ipv4": "203.0.113.1",
+          "intf": "eth1",
+          "idx": 0
+        }
+      },
+      {
+        "ipv4": "100.64.0.0/24",
+        "nexthop": {
+          "ipv4": "203.0.113.1",
+          "intf": "eth1",
+          "idx": 0
+        }
+      }
+    ]
+  },
+  "module": [
+    "routing"
+  ],
+  "netlab_ansible_skip_module": [
+    "initial",
+    "routing"
+  ]
+}

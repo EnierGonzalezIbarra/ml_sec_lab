@@ -12,8 +12,8 @@ help: ## Lista de targets
 
 venv: ## Crea el venv con las dependencias de las herramientas
 	$(PY) -m venv $(VENV)
-	$(BIN)pip install --quiet --upgrade pip
-	$(BIN)pip install --quiet -r requirements.txt
+	$(VENV)/bin/pip install --quiet --upgrade pip
+	$(VENV)/bin/pip install --quiet -r requirements.txt
 	@echo "venv listo en $(VENV)"
 
 status: ## Salud del entorno (RAM/disco/docker/KVM) y del lab si está levantado

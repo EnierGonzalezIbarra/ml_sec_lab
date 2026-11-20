@@ -1,0 +1,689 @@
+{
+  "name": "topologies",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "clab",
+      "mgmt": {
+        "network": "netlab_mgmt",
+        "bridge": "br-04b10a15999f",
+        "ipv4-subnet": "192.168.121.0/24",
+        "ipv4-gw": "192.168.121.1",
+        "ipv6-subnet": "fd00:df:1ab::/64",
+        "ipv6-gw": "fd00:df:1ab::1",
+        "external-access": true,
+        "ipam": {
+          "provider": "containerlab"
+        }
+      }
+    }
+  },
+  "ssh-pub-keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPO5QYiRGZBViOAKIs2FaLUgZ4Dse7LuUL6QVV8tKWZb","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKf4TP4+ZGnG5M2MtSlUpEtWeykc4O0Hd325/rBJBGCH","ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCXHM+P69/rl45ceDLYOuqiuI/0CcpygsJlyG/47ewUSDW46RK2W0M1n7rBDZOwTK9EWaE8b17M7tFZXaCfC9mHDsz7rp5XuAgm+Fo9eZxAEht1zayAKfq/2K6XyeBaLMFve8851b7T6jcNjk+5JzHhk8ZmiozC0uwAB8n9KdM4DQOpOYzrwZpgfRsGVqUlBe3wz/rbV+lnz69976DXLwTWeNrC4pnIynZqJ7uESTTOPvb5wLzR685DizULdPQJRs05BlY3N3GsaKPGWvG1ZZWTqacKue6+5ruKOs0akQBx0GHhHGJ9rSF1z8jdmuVt+T94IUGyambeOc8mViviTzWfHZZMZKng3re3tP/aq2zI/9+2Rrld/5eAe+kx+iW4lFkWk9TkgkFa89Y4s7E2CVcyGIL6UuL59i0T1yky3rS2VxKRxAV95cylNSH3qKU5kLB+CwbUSVfFegw+wtscp9L1tlsHsqxV/lcK0OFETzZfhG9lvU1XQFFtestm+MBkS4HfxhTIst07RvwSy7RQAZCHFx2yYE23Xokr6HybsQvdgGE3LQPAY/WWGP3A1UpjJWQoWpDwOtEaAvnZz5Y+2qUhGZs+Z1JhmjJpIClGwljxoaN6evVlsw76gdY3G+f7J/jdh4QKmnFsDZQ5Qn7qq8AZzVtp9x7+kzstt/LN+vuGUw==","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAH/l1RIAHfzRJonoQzVdveYEG9R7h4Mp3NP9f6bkli9","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL/YPyQ6PRfXGgjALwTsyOLkZ/xDbrQynipuge1G8oIG","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPfmgrl1uCgV1omYCSgwMyOrk4pdKWDNrvV/Zuf83CCk","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMno53RuQkbFwcu0BAXrLct4i9voE8eY1W2xdkak52fK","ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC6kG8evz6Jq+tBWbMaKw/Gbx9fBDc/eJcjF1SP6aoxYyJhIppcqHHqLVFt0k/Mb2sI6dhllQ8qcKFNZQB2LMIfm9i1UnK7r0WDXg2s9ncSNZGLTATp38L3UwZvgQ5EltzuMYZV3hnFBQGtcUZsq4Ha5KgsMV8EntkwM2Ge1aOxlQI9p45XiXiFoLEQ35Sc0tKs/0of1yQUxHeYXu9Ow5i8pJcKZ480E4Ltm1cFg52/SOl5OhYywlAKGZWTzGuOCt48V1eUP2OIy5TRSpaacft5woj8zjUt1rBQyAkTPAsjQk8C50OjDxvmwfchFXezPSGyEKf6gGw6yze/tGR5z4YyVdVa31s1qt1fyl4BMIUAfX+c+9/8HDPU6GnJLk02zMcV9+GZxEr6VLmfxXOUcyAZtb8LS+uN7huQamQRI7DMIS4OBOnClwKOuUxUCp6bw+4ax3WBVSBOhUi7y/oKBASp3Y3nXbCUMxX+rC7DYCQqeIvpG+OScVkufzMJH7mI5OU="],
+  "nodes": {
+    "cgnat": {
+      "index": "0",
+      "shortname": "cgnat",
+      "longname": "clab-topologies-cgnat",
+      "fqdn": "cgnat.topologies.io",
+      "group": "netlab_no_reload,netlab_no_collect",
+      "labdir": "/home/enier/Projects/ia/lab/clab-topologies/cgnat",
+      "kind": "linux",
+      "image": "python:3.13-alpine",
+      "mgmt-net": "netlab_mgmt",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "192.168.121.102",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "fd00:df:1ab::c",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "79acf4b",
+        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-node-group": "netlab_no_reload,netlab_no_collect",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/cgnat",
+        "clab-node-longname": "clab-topologies-cgnat",
+        "clab-node-name": "cgnat",
+        "clab-node-type": "",
+        "clab-owner": "enier",
+        "clab-topo-file": "/home/enier/Projects/ia/lab/clab.yml",
+        "containerlab": "topologies"
+      },
+      "port-bindings": [
+      ]
+    },
+    "cli1": {
+      "index": "1",
+      "shortname": "cli1",
+      "longname": "clab-topologies-cli1",
+      "fqdn": "cli1.topologies.io",
+      "group": "netlab_no_reload,netlab_no_collect",
+      "labdir": "/home/enier/Projects/ia/lab/clab-topologies/cli1",
+      "kind": "linux",
+      "image": "python:3.13-alpine",
+      "mgmt-net": "netlab_mgmt",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "192.168.121.110",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "fd00:df:1ab::2",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "79acf4b",
+        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-node-group": "netlab_no_reload,netlab_no_collect",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/cli1",
+        "clab-node-longname": "clab-topologies-cli1",
+        "clab-node-name": "cli1",
+        "clab-node-type": "",
+        "clab-owner": "enier",
+        "clab-topo-file": "/home/enier/Projects/ia/lab/clab.yml",
+        "containerlab": "topologies"
+      },
+      "port-bindings": [
+      ]
+    },
+    "cli2": {
+      "index": "2",
+      "shortname": "cli2",
+      "longname": "clab-topologies-cli2",
+      "fqdn": "cli2.topologies.io",
+      "group": "netlab_no_reload,netlab_no_collect",
+      "labdir": "/home/enier/Projects/ia/lab/clab-topologies/cli2",
+      "kind": "linux",
+      "image": "python:3.13-alpine",
+      "mgmt-net": "netlab_mgmt",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "192.168.121.111",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "fd00:df:1ab::3",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "79acf4b",
+        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-node-group": "netlab_no_reload,netlab_no_collect",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/cli2",
+        "clab-node-longname": "clab-topologies-cli2",
+        "clab-node-name": "cli2",
+        "clab-node-type": "",
+        "clab-owner": "enier",
+        "clab-topo-file": "/home/enier/Projects/ia/lab/clab.yml",
+        "containerlab": "topologies"
+      },
+      "port-bindings": [
+      ]
+    },
+    "db": {
+      "index": "3",
+      "shortname": "db",
+      "longname": "clab-topologies-db",
+      "fqdn": "db.topologies.io",
+      "group": "netlab_no_reload,netlab_no_collect",
+      "labdir": "/home/enier/Projects/ia/lab/clab-topologies/db",
+      "kind": "linux",
+      "image": "postgres:16",
+      "mgmt-net": "netlab_mgmt",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "192.168.121.109",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "fd00:df:1ab::4",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "79acf4b",
+        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-node-group": "netlab_no_reload,netlab_no_collect",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/db",
+        "clab-node-longname": "clab-topologies-db",
+        "clab-node-name": "db",
+        "clab-node-type": "",
+        "clab-owner": "enier",
+        "clab-topo-file": "/home/enier/Projects/ia/lab/clab.yml",
+        "containerlab": "topologies"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 5432,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "dns": {
+      "index": "4",
+      "shortname": "dns",
+      "longname": "clab-topologies-dns",
+      "fqdn": "dns.topologies.io",
+      "group": "netlab_no_reload,netlab_no_collect",
+      "labdir": "/home/enier/Projects/ia/lab/clab-topologies/dns",
+      "kind": "linux",
+      "image": "internetsystemsconsortium/bind9:9.18",
+      "mgmt-net": "netlab_mgmt",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "192.168.121.108",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "fd00:df:1ab::7",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "79acf4b",
+        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-node-group": "netlab_no_reload,netlab_no_collect",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/dns",
+        "clab-node-longname": "clab-topologies-dns",
+        "clab-node-name": "dns",
+        "clab-node-type": "",
+        "clab-owner": "enier",
+        "clab-topo-file": "/home/enier/Projects/ia/lab/clab.yml",
+        "containerlab": "topologies"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 53,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 53,
+          "protocol": "udp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 853,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 953,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "fwstub": {
+      "index": "5",
+      "shortname": "fwstub",
+      "longname": "clab-topologies-fwstub",
+      "fqdn": "fwstub.topologies.io",
+      "group": "netlab_no_reload,netlab_no_collect",
+      "labdir": "/home/enier/Projects/ia/lab/clab-topologies/fwstub",
+      "kind": "linux",
+      "image": "python:3.13-alpine",
+      "mgmt-net": "netlab_mgmt",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "192.168.121.105",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "fd00:df:1ab::5",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "79acf4b",
+        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-node-group": "netlab_no_reload,netlab_no_collect",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/fwstub",
+        "clab-node-longname": "clab-topologies-fwstub",
+        "clab-node-name": "fwstub",
+        "clab-node-type": "",
+        "clab-owner": "enier",
+        "clab-topo-file": "/home/enier/Projects/ia/lab/clab.yml",
+        "containerlab": "topologies"
+      },
+      "port-bindings": [
+      ]
+    },
+    "isp": {
+      "index": "6",
+      "shortname": "isp",
+      "longname": "clab-topologies-isp",
+      "fqdn": "isp.topologies.io",
+      "group": "",
+      "labdir": "/home/enier/Projects/ia/lab/clab-topologies/isp",
+      "kind": "frr",
+      "image": "quay.io/frrouting/frr:10.7.1",
+      "mgmt-net": "netlab_mgmt",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "192.168.121.101",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "fd00:df:1ab::8",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "79acf4b",
+        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-node-group": "",
+        "clab-node-kind": "frr",
+        "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/isp",
+        "clab-node-longname": "clab-topologies-isp",
+        "clab-node-name": "isp",
+        "clab-node-type": "",
+        "clab-owner": "enier",
+        "clab-topo-file": "/home/enier/Projects/ia/lab/clab.yml",
+        "containerlab": "topologies"
+      },
+      "port-bindings": [
+      ]
+    },
+    "kali": {
+      "index": "7",
+      "shortname": "kali",
+      "longname": "clab-topologies-kali",
+      "fqdn": "kali.topologies.io",
+      "group": "netlab_no_reload,netlab_no_collect",
+      "labdir": "/home/enier/Projects/ia/lab/clab-topologies/kali",
+      "kind": "linux",
+      "image": "kalilinux/kali-rolling",
+      "mgmt-net": "netlab_mgmt",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "192.168.121.103",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "fd00:df:1ab::6",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "79acf4b",
+        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-node-group": "netlab_no_reload,netlab_no_collect",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/kali",
+        "clab-node-longname": "clab-topologies-kali",
+        "clab-node-name": "kali",
+        "clab-node-type": "",
+        "clab-owner": "enier",
+        "clab-topo-file": "/home/enier/Projects/ia/lab/clab.yml",
+        "containerlab": "topologies"
+      },
+      "port-bindings": [
+      ]
+    },
+    "sensor": {
+      "index": "8",
+      "shortname": "sensor",
+      "longname": "clab-topologies-sensor",
+      "fqdn": "sensor.topologies.io",
+      "group": "netlab_no_reload,netlab_no_collect",
+      "labdir": "/home/enier/Projects/ia/lab/clab-topologies/sensor",
+      "kind": "linux",
+      "image": "python:3.12-slim",
+      "mgmt-net": "netlab_mgmt",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "192.168.121.106",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "fd00:df:1ab::9",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "79acf4b",
+        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-node-group": "netlab_no_reload,netlab_no_collect",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/sensor",
+        "clab-node-longname": "clab-topologies-sensor",
+        "clab-node-name": "sensor",
+        "clab-node-type": "",
+        "clab-owner": "enier",
+        "clab-topo-file": "/home/enier/Projects/ia/lab/clab.yml",
+        "containerlab": "topologies"
+      },
+      "port-bindings": [
+      ]
+    },
+    "topologies_5": {
+      "index": "9",
+      "shortname": "topologies_5",
+      "longname": "clab-topologies-topologies_5",
+      "fqdn": "topologies_5.topologies.io",
+      "group": "",
+      "labdir": "/home/enier/Projects/ia/lab/clab-topologies/topologies_5",
+      "kind": "bridge",
+      "image": "",
+      "mgmt-net": "netlab_mgmt",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "",
+      "mgmt-ipv4-prefix-length": 0,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "79acf4b",
+        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-node-group": "",
+        "clab-node-kind": "bridge",
+        "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/topologies_5",
+        "clab-node-longname": "clab-topologies-topologies_5",
+        "clab-node-name": "topologies_5",
+        "clab-node-type": "",
+        "clab-owner": "enier",
+        "clab-topo-file": "/home/enier/Projects/ia/lab/clab.yml",
+        "containerlab": "topologies"
+      },
+      "port-bindings": [
+      ]
+    },
+    "topologies_6": {
+      "index": "10",
+      "shortname": "topologies_6",
+      "longname": "clab-topologies-topologies_6",
+      "fqdn": "topologies_6.topologies.io",
+      "group": "",
+      "labdir": "/home/enier/Projects/ia/lab/clab-topologies/topologies_6",
+      "kind": "bridge",
+      "image": "",
+      "mgmt-net": "netlab_mgmt",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "",
+      "mgmt-ipv4-prefix-length": 0,
+      "mgmt-ipv6-address": "",
+      "mgmt-ipv6-prefix-length": 0,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "79acf4b",
+        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-node-group": "",
+        "clab-node-kind": "bridge",
+        "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/topologies_6",
+        "clab-node-longname": "clab-topologies-topologies_6",
+        "clab-node-name": "topologies_6",
+        "clab-node-type": "",
+        "clab-owner": "enier",
+        "clab-topo-file": "/home/enier/Projects/ia/lab/clab.yml",
+        "containerlab": "topologies"
+      },
+      "port-bindings": [
+      ]
+    },
+    "usr_ext": {
+      "index": "11",
+      "shortname": "usr_ext",
+      "longname": "clab-topologies-usr_ext",
+      "fqdn": "usr_ext.topologies.io",
+      "group": "netlab_no_reload,netlab_no_collect",
+      "labdir": "/home/enier/Projects/ia/lab/clab-topologies/usr_ext",
+      "kind": "linux",
+      "image": "python:3.13-alpine",
+      "mgmt-net": "netlab_mgmt",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "192.168.121.104",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "fd00:df:1ab::a",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "79acf4b",
+        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-node-group": "netlab_no_reload,netlab_no_collect",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/usr_ext",
+        "clab-node-longname": "clab-topologies-usr_ext",
+        "clab-node-name": "usr_ext",
+        "clab-node-type": "",
+        "clab-owner": "enier",
+        "clab-topo-file": "/home/enier/Projects/ia/lab/clab.yml",
+        "containerlab": "topologies"
+      },
+      "port-bindings": [
+      ]
+    },
+    "web": {
+      "index": "12",
+      "shortname": "web",
+      "longname": "clab-topologies-web",
+      "fqdn": "web.topologies.io",
+      "group": "netlab_no_reload,netlab_no_collect",
+      "labdir": "/home/enier/Projects/ia/lab/clab-topologies/web",
+      "kind": "linux",
+      "image": "nginx:alpine",
+      "mgmt-net": "netlab_mgmt",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "192.168.121.107",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "fd00:df:1ab::b",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-git-branch": "main",
+        "clab-git-hash": "79acf4b",
+        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-node-group": "netlab_no_reload,netlab_no_collect",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/web",
+        "clab-node-longname": "clab-topologies-web",
+        "clab-node-name": "web",
+        "clab-node-type": "",
+        "clab-owner": "enier",
+        "clab-topo-file": "/home/enier/Projects/ia/lab/clab.yml",
+        "containerlab": "topologies"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        }
+      ]
+    }
+  },
+  "links": [
+    {
+      "endpoints": {
+        "a": {
+          "node": "cgnat",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:89:0d:3c",
+          "peer": "z"
+        },
+        "z": {
+          "node": "kali",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:9b:4e:35",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "cgnat",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:4e:5e:c8",
+          "peer": "z"
+        },
+        "z": {
+          "node": "usr_ext",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:63:41:e9",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "isp",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:aa:a5:69",
+          "peer": "z"
+        },
+        "z": {
+          "node": "cgnat",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:f0:79:94",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "isp",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:0a:c4:a9",
+          "peer": "z"
+        },
+        "z": {
+          "node": "fwstub",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:f5:2f:c3",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "fwstub",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:b2:b5:e7",
+          "peer": "z"
+        },
+        "z": {
+          "node": "topologies_5",
+          "interface": "bni0n5i2",
+          "mac": "aa:c1:ab:7f:01:ed",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "web",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:76:99:41",
+          "peer": "z"
+        },
+        "z": {
+          "node": "topologies_5",
+          "interface": "bni0n7i1",
+          "mac": "aa:c1:ab:30:6c:5e",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "dns",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:47:4f:91",
+          "peer": "z"
+        },
+        "z": {
+          "node": "topologies_5",
+          "interface": "bni0n8i1",
+          "mac": "aa:c1:ab:63:e0:8d",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "db",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:7d:57:a9",
+          "peer": "z"
+        },
+        "z": {
+          "node": "topologies_5",
+          "interface": "bni0n9i1",
+          "mac": "aa:c1:ab:5d:01:b1",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "fwstub",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:6e:f9:cd",
+          "peer": "z"
+        },
+        "z": {
+          "node": "topologies_6",
+          "interface": "bni0n5i3",
+          "mac": "aa:c1:ab:a2:d8:fc",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "cli1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:56:24:b5",
+          "peer": "z"
+        },
+        "z": {
+          "node": "topologies_6",
+          "interface": "bni0n10i1",
+          "mac": "aa:c1:ab:d1:62:5a",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "cli2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:4b:f1:2d",
+          "peer": "z"
+        },
+        "z": {
+          "node": "topologies_6",
+          "interface": "bni0n11i1",
+          "mac": "aa:c1:ab:af:e3:3f",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "fwstub",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:2a:10:b8",
+          "peer": "z"
+        },
+        "z": {
+          "node": "sensor",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:2f:5c:0b",
+          "peer": "a"
+        }
+      }
+    }
+  ]
+}

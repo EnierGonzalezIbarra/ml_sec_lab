@@ -1,0 +1,86 @@
+{
+  "interfaces": [
+    {
+      "ipv4": "172.16.10.7/28",
+      "pool": "dmz",
+      "linkindex": 5,
+      "role": "stub",
+      "type": "lan",
+      "bridge": "topologies_5",
+      "name": "web -> [fwstub,dns,db]",
+      "ifindex": 1,
+      "ifname": "eth1",
+      "mtu": 1500,
+      "neighbors": [
+        {
+          "ipv4": "172.16.10.5/28",
+          "ifname": "eth2",
+          "node": "fwstub"
+        },
+        {
+          "ipv4": "172.16.10.8/28",
+          "ifname": "eth1",
+          "node": "dns"
+        },
+        {
+          "ipv4": "172.16.10.9/28",
+          "ifname": "eth1",
+          "node": "db"
+        }
+      ]
+    }
+  ],
+  "clab": {
+    "kind": "linux",
+    "config_templates": [
+      {
+        "source": "initial",
+        "target": "",
+        "mode": "ns"
+      },
+      {
+        "source": "routing",
+        "target": "",
+        "mode": "ns"
+      },
+      {
+        "source": "hosts",
+        "target": "/etc/hosts",
+        "mode": "shared"
+      }
+    ],
+    "binds": [
+      {
+        "target": "/etc/hosts",
+        "source": "node_files/-shared-hosts",
+        "mode": "ro"
+      }
+    ]
+  },
+  "box": "nginx:alpine",
+  "role": "host",
+  "mtu": 1500,
+  "_node_config": {
+    "initial": ":ns",
+    "routing": ":ns"
+  },
+  "af": {
+    "ipv4": true
+  },
+  "mgmt": {
+    "ifname": "eth0",
+    "mac": "ca:fe:00:07:00:00",
+    "ipv4": "192.168.121.107"
+  },
+  "hostname": "clab-topologies-web",
+  "routing": {
+    "static": []
+  },
+  "module": [
+    "routing"
+  ],
+  "netlab_ansible_skip_module": [
+    "initial",
+    "routing"
+  ]
+}

@@ -1,0 +1,66 @@
+---
+topologies_5:
+    username: 
+    password: 
+    platform: bridge
+    hostname: 
+topologies_6:
+    username: 
+    password: 
+    platform: bridge
+    hostname: 
+isp:
+    username: admin
+    password: admin
+    platform: frr
+    hostname: 192.168.121.101
+cgnat:
+    username: 
+    password: 
+    platform: linux
+    hostname: 192.168.121.102
+cli1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 192.168.121.110
+cli2:
+    username: 
+    password: 
+    platform: linux
+    hostname: 192.168.121.111
+db:
+    username: 
+    password: 
+    platform: linux
+    hostname: 192.168.121.109
+dns:
+    username: 
+    password: 
+    platform: linux
+    hostname: 192.168.121.108
+fwstub:
+    username: 
+    password: 
+    platform: linux
+    hostname: 192.168.121.105
+kali:
+    username: 
+    password: 
+    platform: linux
+    hostname: 192.168.121.103
+sensor:
+    username: 
+    password: 
+    platform: linux
+    hostname: 192.168.121.106
+usr_ext:
+    username: 
+    password: 
+    platform: linux
+    hostname: 192.168.121.104
+web:
+    username: 
+    password: 
+    platform: linux
+    hostname: 192.168.121.107

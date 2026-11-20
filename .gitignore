@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+experiments/raw/
+*.img
+*.qcow2
+*.iso
+*.bz2
+*.pcap
+node_modules/
+.DS_Store

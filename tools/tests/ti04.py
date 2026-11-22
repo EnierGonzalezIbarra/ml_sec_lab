@@ -18,7 +18,9 @@ from tools.clab import clab_container
 METRICS_FIELDS = ["mode", "inspected", "dropped", "delivered_to_target",
                   "alerts_found", "fail_reason"]
 
-PARAMS = {"param_set": "ids", "cooldown_s": 5.0}
+import os
+PHASE = os.environ.get("TI04_PHASE", "ids")
+PARAMS = {"param_set": PHASE, "cooldown_s": 5.0}
 
 MGMT = "192.168.121."
 
@@ -98,10 +100,11 @@ def run(run_idx: int, ctx: dict) -> tuple[dict, list[Path]]:
     art.write_text(json.dumps({"marker": marker, "http_status": http_status,
                                "alerts": inspected}, indent=2))
     mode = str(ctx.get("param_set", "ids"))
+    dropped = not delivered
     return {
         "mode": mode,
         "inspected": inspected > 0,
-        "dropped": False,  # en IDS nada se descarta
+        "dropped": dropped,
         "delivered_to_target": delivered,
         "alerts_found": inspected,
         "fail_reason": "",
@@ -109,6 +112,12 @@ def run(run_idx: int, ctx: dict) -> tuple[dict, list[Path]]:
 
 
 def status_fn(m: dict) -> tuple[str, str]:
+    if m["mode"] == "ips":
+        if m["delivered_to_target"]:
+            return "FAIL", "divert NO descartó la canaria (paquete entregado)"
+        if not m["inspected"]:
+            return "FAIL", "drop sin registro en eve.json"
+        return "OK", ""
     if not m["inspected"]:
         return "FAIL", "canaria sin alerta en eve.json"
     if not m["delivered_to_target"]:

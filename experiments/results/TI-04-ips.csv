@@ -1,0 +1,11 @@
+exp_id,run,param_set,ts_start_utc,ts_end_utc,duration_s,git_sha,status,fail_reason,mode,inspected,dropped,delivered_to_target,alerts_found
+TI-04,1,ips,2026-11-22T15:11:10+00:00,2026-11-22T15:11:24+00:00,13.6337,bfec189,FAIL,,ips,False,False,True,0
+TI-04,2,ips,2026-11-22T15:11:29+00:00,2026-11-22T15:11:43+00:00,13.4184,bfec189,FAIL,,ips,False,False,True,0
+TI-04,3,ips,2026-11-22T15:11:48+00:00,2026-11-22T15:12:01+00:00,13.3096,bfec189,FAIL,,ips,False,False,True,0
+TI-04,4,ips,2026-11-22T15:12:07+00:00,2026-11-22T15:12:20+00:00,13.4425,bfec189,FAIL,,ips,False,False,True,0
+TI-04,5,ips,2026-11-22T15:12:26+00:00,2026-11-22T15:12:39+00:00,13.3844,bfec189,FAIL,,ips,False,False,True,0
+TI-04,6,ips,2026-11-22T15:12:45+00:00,2026-11-22T15:12:58+00:00,13.4672,bfec189,FAIL,,ips,False,False,True,0
+TI-04,7,ips,2026-11-22T15:13:04+00:00,2026-11-22T15:13:17+00:00,13.3386,bfec189,FAIL,,ips,False,False,True,0
+TI-04,8,ips,2026-11-22T15:13:23+00:00,2026-11-22T15:13:36+00:00,13.352,bfec189,FAIL,,ips,False,False,True,0
+TI-04,9,ips,2026-11-22T15:13:41+00:00,2026-11-22T15:13:55+00:00,13.2945,bfec189,FAIL,,ips,False,False,True,0
+TI-04,10,ips,2026-11-22T15:14:00+00:00,2026-11-22T15:14:14+00:00,13.4713,bfec189,FAIL,,ips,False,False,True,0

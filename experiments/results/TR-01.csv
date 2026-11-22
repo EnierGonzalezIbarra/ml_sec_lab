@@ -1,0 +1,11 @@
+exp_id,run,param_set,ts_start_utc,ts_end_utc,duration_s,git_sha,status,fail_reason,api_latency_ms,states_before,states_after,target_gone,collateral_ok,killed_result
+TR-01,1,default,2026-11-22T18:03:21+00:00,2026-11-22T18:03:33+00:00,12.0978,5aecb1d,OK,,385.8,2,1,True,True,True
+TR-01,2,default,2026-11-22T18:03:36+00:00,2026-11-22T18:03:47+00:00,10.8303,5aecb1d,OK,,347.0,3,2,True,True,True
+TR-01,3,default,2026-11-22T18:03:50+00:00,2026-11-22T18:04:01+00:00,10.9922,5aecb1d,OK,,390.1,4,3,True,True,True
+TR-01,4,default,2026-11-22T18:04:04+00:00,2026-11-22T18:04:20+00:00,15.4374,5aecb1d,OK,,284.0,5,4,True,True,True
+TR-01,5,default,2026-11-22T18:04:23+00:00,2026-11-22T18:04:34+00:00,10.8725,5aecb1d,OK,,387.7,6,5,True,True,True
+TR-01,6,default,2026-11-22T18:04:37+00:00,2026-11-22T18:04:47+00:00,10.4843,5aecb1d,OK,,384.4,7,6,True,True,True
+TR-01,7,default,2026-11-22T18:04:50+00:00,2026-11-22T18:05:01+00:00,10.7618,5aecb1d,OK,,436.3,8,7,True,True,True
+TR-01,8,default,2026-11-22T18:05:04+00:00,2026-11-22T18:05:15+00:00,10.6126,5aecb1d,OK,,381.8,9,8,True,True,True
+TR-01,9,default,2026-11-22T18:05:18+00:00,2026-11-22T18:05:28+00:00,10.3276,5aecb1d,OK,,397.4,10,9,True,True,True
+TR-01,10,default,2026-11-22T18:05:31+00:00,2026-11-22T18:05:42+00:00,10.8968,5aecb1d,OK,,385.8,11,10,True,True,True

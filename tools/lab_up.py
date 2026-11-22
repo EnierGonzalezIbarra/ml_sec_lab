@@ -187,8 +187,18 @@ def main() -> int:
         if stock.stdout.startswith("<?xml"):
             (REPO / "opnsense" / "config-stock-current.xml").write_text(stock.stdout)
             print("  baseline capturado: opnsense/config-stock-current.xml")
-        # bootstrap v2 idempotente (ADR-0004)
+        # bootstrap v2 idempotente (ADR-0004) + Suricata directo (enmienda)
         sh([sys.executable, str(REPO / "opnsense" / "bootstrap.py")])
+        sh([sys.executable, str(REPO / "opnsense" / "configure_suricata.py")])
+        # alias de respuesta graduada por API (formato garantizado por el
+        # modelo; el bootstrap solo añade la regla block que lo referencia)
+        sh([sys.executable, "-c",
+            "import sys; sys.path.insert(0, %s); "
+            "from opnsense.client import OPNsenseClient; "
+            "from opnsense.bootstrap import ssh_connect, run as vm_run; "
+            "OPNsenseClient().alias_create('ml_block_web'); "
+            "c = ssh_connect(); vm_run(c, 'configctl filter reload'); c.close()"
+            % json.dumps(str(REPO))])
     sh([sys.executable, str(REPO / "tools" / "status.py")])
     return 0
 

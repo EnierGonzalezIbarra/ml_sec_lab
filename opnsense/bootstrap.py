@@ -198,6 +198,34 @@ def edit_config(xml: str, isp_wan: str) -> str:
                       "    </sshd>\n")
         xml = xml.replace("  </system>", sshd_block + "  </system>", 1)
 
+    # --- regla de bloqueo nivel 4 (el alias ml_block_web se crea por API,
+    # ADR-0004-amend; ver opnsense/client.py::alias_create) ------------------
+    if "LAB block nivel 4" not in xml:
+        xml = xml.replace("</filter>",
+                          "    <rule>\n"
+                          "      <type>block</type>\n"
+                          "      <interface>wan</interface>\n"
+                          "      <ipprotocol>inet</ipprotocol>\n"
+                          "      <source><address>ml_block_web</address></source>\n"
+                          "      <destination><any>1</any></destination>\n"
+                          "      <descr>LAB block nivel 4 (ml_block_web)</descr>\n"
+                          "    </rule>\n  </filter>", 1)
+
+    # --- API key para el sensor/cliente (contrato C5) ------------------------
+    # El secret se guarda con bcrypt (Auth/API.php usa password_verify);
+    # el plaintext vive en opnsense/api-credentials.json (credencial de lab).
+    xml = re.sub(r"<apikeys>.*?</apikeys>", "<apikeys/>", xml, flags=re.S)
+    # los hijos DEBEN llamarse <item> (ApiKeyField::setValue comprueba
+    # $value->item; con otro nombre el campo queda vacío y la API responde 401)
+    apikeys_block = (
+        "      <apikeys>\n"
+        "        <item>\n"
+        "          <key>lab-api-key-2026</key>\n"
+        "          <secret>$2y$12$meV7s4rWV4A/NZAIp5mcLOekl5kcKVVc5O/d5HdXGGp1kbYtyC6JK</secret>\n"
+        "        </item>\n"
+        "      </apikeys>\n")
+    xml = xml.replace("<apikeys/>", apikeys_block, 1)
+
     # --- reglas de paso allow-all IPv4 (config de test) ----------------------
     # --- IDS/Suricata (core 26.7; modelo OPNsense/IDS) -----------------------
     # mode=pcap (IDS) en wan, promisc, EVE por syslog; reglas ET Open.
@@ -252,11 +280,12 @@ def edit_config(xml: str, isp_wan: str) -> str:
                 "      <type>pass</type>\n"
                 f"      <interface>{ifname}</interface>\n"
                 "      <ipprotocol>inet</ipprotocol>\n"
-                "      <protocol>any</protocol>\n"
                 f"      <descr>LAB allow-all {descr}</descr>\n"
                 "      <source><any>1</any></source>\n"
                 "      <destination><any>1</any></destination>\n"
                 "    </rule>\n")
+            # NOTA: sin <protocol> — `proto any` es inválido en pf y rompía el
+            # ruleset (filter.inc caía al rules.debug.old en silencio)
         xml = xml.replace("  </filter>", "".join(rules) + "  </filter>", 1)
 
     if xml == original:
@@ -286,8 +315,8 @@ def verify_state(c) -> dict:
     res["lab_rules_config"] = run(c, "grep -c 'LAB allow-all' /conf/config.xml") == "4"
     res["opt_sections"] = run(c, "grep -c '<opt1>' /conf/config.xml") == "1"
     res["ids_config"] = run(c, "grep -c '<IDS>' /conf/config.xml") not in ("", "0")
-    res["ids_service"] = run(c, "service suricata status 2>/dev/null | grep -c running") not in ("", "0")
-    res["ids_rules"] = run(c, "ls /usr/local/etc/suricata/rules/ 2>/dev/null | grep -c emerging") not in ("", "0")
+    # ids_service/ids_rules NO van aquí: los descarga y verifica
+    # configure_suricata.py (paso posterior en lab_up, ADR-0004-amend)
     return res
 
 
@@ -331,12 +360,6 @@ def main() -> int:
     time.sleep(120)
     c = ssh_connect(retries=40)  # boot completo de OPNsense ~2-4 min
     state = verify_state(c)
-    if not state.get("ids_rules") or not state.get("ids_service"):
-        print("  descargando reglas ET Open…", flush=True)
-        print("  ids update:", run(c, "configctl ids update", timeout=900))
-        print("  restart ids:", run(c, "service suricata onerestart || true"))
-        time.sleep(15)
-        state = verify_state(c)
     c.close()
     for k, okv in state.items():
         print(f"  {k}: {'PASS' if okv else 'FAIL'}")

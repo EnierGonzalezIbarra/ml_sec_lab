@@ -40,10 +40,19 @@ WAN_PHYS = "vtnet1"  # posición fija de la topología (plan v5 §7)
 def main() -> int:
     c = ssh_connect()
 
-    # 1. descargar tarball ET Open y extraer las 10 categorías
-    print("descarga ET Open…", flush=True)
-    out = run(c, f"cd /tmp && curl -sS --max-time 600 -o et.tar.gz '{RULES_URL}' "
-                 "&& tar tzf et.tar.gz | head -3", timeout=700)
+    # 1. tarball ET Open: prioridad al vendor local del repo (la red exterior
+    # es intermitente); descarga solo como fallback
+    vendor = Path(__file__).resolve().parent / "et-rules-vendor.tar.gz"
+    sftp = c.open_sftp()
+    if vendor.exists():
+        print(f"subiendo tarball vendor ({vendor.stat().st_size // 1024} KiB)…", flush=True)
+        sftp.put(str(vendor), "/tmp/et.tar.gz")
+    else:
+        print("descarga ET Open (fallback, sin vendor)…", flush=True)
+        run(c, f"cd /tmp && curl -sS --max-time 600 -o et.tar.gz '{RULES_URL}'",
+            timeout=700)
+    sftp.close()
+    out = run(c, "tar tzf /tmp/et.tar.gz | head -3", timeout=120)
     print("  tarball:", out[:80])
     for cat in CATEGORIES:
         run(c, f"tar xzf /tmp/et.tar.gz -C /usr/local/etc/suricata/rules/ "
@@ -107,6 +116,10 @@ def main() -> int:
     )
     _write(c, "/usr/local/etc/suricata/suricata.yaml", yaml)
     print("suricata.yaml parcheado (HOME_NET, rule-files, canary)", flush=True)
+
+    # 3b. preparación de directorios y pidfile (la VM fresca no crea
+    # /var/log/suricata: lo hacía el setup oficial que ya no usamos)
+    run(c, "mkdir -p /var/log/suricata && rm -f /var/run/suricata.pid")
 
     # 4. rc.conf.d: enable + interfaz pcap (el rc.d construye --pcap=…)
     rcconf = (

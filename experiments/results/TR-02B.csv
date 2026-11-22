@@ -1,0 +1,11 @@
+exp_id,run,param_set,ts_start_utc,ts_end_utc,duration_s,git_sha,status,fail_reason,connection_killed,curl_exit,unblock_ok,kill_latency_ms
+TR-02B,1,default,2026-11-23T16:46:32+00:00,2026-11-23T16:47:01+00:00,28.7705,5aecb1d,FAIL,la conexión sobrevivió (exit 28),False,28,True,268.9
+TR-02B,2,default,2026-11-23T16:47:04+00:00,2026-11-23T16:47:32+00:00,28.4437,5aecb1d,FAIL,la conexión sobrevivió (exit 0),False,0,True,385.2
+TR-02B,3,default,2026-11-23T16:47:35+00:00,2026-11-23T16:48:04+00:00,28.7453,5aecb1d,FAIL,la conexión sobrevivió (exit 0),False,0,True,294.7
+TR-02B,4,default,2026-11-23T16:48:07+00:00,2026-11-23T16:48:10+00:00,3.1646,5aecb1d,FAIL,"ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",,,,
+TR-02B,5,default,2026-11-23T16:48:13+00:00,2026-11-23T16:48:41+00:00,28.3157,5aecb1d,FAIL,la conexión sobrevivió (exit 0),False,0,True,517.1
+TR-02B,6,default,2026-11-23T16:48:44+00:00,2026-11-23T16:49:13+00:00,28.3194,5aecb1d,FAIL,la conexión sobrevivió (exit 0),False,0,True,335.6
+TR-02B,7,default,2026-11-23T16:49:16+00:00,2026-11-23T16:49:44+00:00,28.5178,5aecb1d,FAIL,la conexión sobrevivió (exit 0),False,0,True,436.1
+TR-02B,8,default,2026-11-23T16:49:47+00:00,2026-11-23T16:50:16+00:00,28.2839,5aecb1d,FAIL,la conexión sobrevivió (exit 0),False,0,True,488.2
+TR-02B,9,default,2026-11-23T16:50:19+00:00,2026-11-23T16:50:48+00:00,28.9964,5aecb1d,FAIL,la conexión sobrevivió (exit 0),False,0,True,401.8
+TR-02B,10,default,2026-11-23T16:50:51+00:00,2026-11-23T16:51:19+00:00,28.4846,5aecb1d,FAIL,la conexión sobrevivió (exit 0),False,0,True,687.5

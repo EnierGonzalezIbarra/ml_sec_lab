@@ -1,0 +1,11 @@
+exp_id,run,param_set,ts_start_utc,ts_end_utc,duration_s,git_sha,status,fail_reason,connection_killed,curl_exit,bytes_received,kill_latency_ms
+TR-02,1,default,2026-11-22T18:07:52+00:00,2026-11-22T18:08:17+00:00,25.4187,5aecb1d,FAIL,la conexión sobrevivió (exit 28),False,28,303822256,432.2
+TR-02,2,default,2026-11-22T18:08:20+00:00,2026-11-22T18:08:32+00:00,11.581,5aecb1d,FAIL,la conexión sobrevivió (exit 0),False,0,524288000,685.8
+TR-02,3,default,2026-11-22T18:08:35+00:00,2026-11-22T18:08:47+00:00,12.2873,5aecb1d,FAIL,la conexión sobrevivió (exit 0),False,0,524288000,380.1
+TR-02,4,default,2026-11-22T18:08:50+00:00,2026-11-22T18:09:02+00:00,12.0012,5aecb1d,FAIL,la conexión sobrevivió (exit 0),False,0,524288000,616.5
+TR-02,5,default,2026-11-22T18:09:05+00:00,2026-11-22T18:09:15+00:00,9.721,5aecb1d,FAIL,la conexión sobrevivió (exit 0),False,0,524288000,389.3
+TR-02,6,default,2026-11-22T18:09:18+00:00,2026-11-22T18:09:28+00:00,10.4648,5aecb1d,FAIL,la conexión sobrevivió (exit 0),False,0,524288000,441.4
+TR-02,7,default,2026-11-22T18:09:31+00:00,2026-11-22T18:09:41+00:00,9.7982,5aecb1d,FAIL,la conexión sobrevivió (exit 0),False,0,524288000,376.0
+TR-02,8,default,2026-11-22T18:09:44+00:00,2026-11-22T18:09:54+00:00,9.824,5aecb1d,FAIL,la conexión sobrevivió (exit 0),False,0,524288000,448.0
+TR-02,9,default,2026-11-22T18:09:57+00:00,2026-11-22T18:10:07+00:00,9.6892,5aecb1d,FAIL,la conexión sobrevivió (exit 0),False,0,524288000,384.8
+TR-02,10,default,2026-11-22T18:10:10+00:00,2026-11-22T18:10:19+00:00,9.0483,5aecb1d,FAIL,la conexión sobrevivió (exit 0),False,0,524288000,436.3

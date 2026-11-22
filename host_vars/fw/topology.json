@@ -1,0 +1,102 @@
+{
+  "clab": {
+    "kind": "generic_vm"
+  },
+  "interfaces": [
+    {
+      "ipv4": "203.0.113.1/28",
+      "pool": "wan",
+      "linkindex": 4,
+      "type": "p2p",
+      "name": "fw -> isp",
+      "ifindex": 1,
+      "ifname": "eth1",
+      "neighbors": [
+        {
+          "ipv4": "203.0.113.2/28",
+          "ifname": "eth2",
+          "node": "isp"
+        }
+      ]
+    },
+    {
+      "ipv4": "172.16.10.5/28",
+      "pool": "dmz",
+      "linkindex": 5,
+      "role": "stub",
+      "type": "lan",
+      "bridge": "topologies_5",
+      "name": "fw -> [web,dns,db]",
+      "ifindex": 2,
+      "ifname": "eth2",
+      "neighbors": [
+        {
+          "ipv4": "172.16.10.7/28",
+          "ifname": "eth1",
+          "node": "web"
+        },
+        {
+          "ipv4": "172.16.10.8/28",
+          "ifname": "eth1",
+          "node": "dns"
+        },
+        {
+          "ipv4": "172.16.10.9/28",
+          "ifname": "eth1",
+          "node": "db"
+        }
+      ]
+    },
+    {
+      "ipv4": "10.10.0.5/28",
+      "pool": "lan",
+      "linkindex": 6,
+      "role": "stub",
+      "type": "lan",
+      "bridge": "topologies_6",
+      "name": "fw -> [cli1,cli2]",
+      "ifindex": 3,
+      "ifname": "eth3",
+      "neighbors": [
+        {
+          "ipv4": "10.10.0.10/28",
+          "ifname": "eth1",
+          "node": "cli1"
+        },
+        {
+          "ipv4": "10.10.0.11/28",
+          "ifname": "eth1",
+          "node": "cli2"
+        }
+      ]
+    },
+    {
+      "ipv4": "100.64.0.21/28",
+      "pool": "core",
+      "linkindex": 7,
+      "role": "stub",
+      "type": "lan",
+      "bridge": "topologies_7",
+      "name": "fw -> sensor",
+      "ifindex": 4,
+      "ifname": "eth4",
+      "neighbors": [
+        {
+          "ipv4": "100.64.0.22/28",
+          "ifname": "eth1",
+          "node": "sensor"
+        }
+      ]
+    }
+  ],
+  "box": "vrnetlab/opnsense:26.7",
+  "af": {
+    "ipv4": true
+  },
+  "mgmt": {
+    "ifname": "eth0",
+    "mac": "ca:fe:00:05:00:00",
+    "ipv4": "192.168.121.105"
+  },
+  "hostname": "clab-topologies-fw"
+}

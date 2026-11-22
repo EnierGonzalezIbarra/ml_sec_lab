@@ -15,13 +15,13 @@ ff02::2	ip6-allrouters
 10.10.0.11 cli2 eth1.cli2
 172.16.10.9 db eth1.db
 172.16.10.8 dns eth1.dns
-203.0.113.5 fwstub eth1.fwstub
-172.16.10.5 fwstub eth2.fwstub
-10.10.0.5 fwstub eth3.fwstub
-100.64.0.21 fwstub eth4.fwstub
+203.0.113.1 fw eth1.fw
+172.16.10.5 fw eth2.fw
+10.10.0.5 fw eth3.fw
+100.64.0.21 fw eth4.fw
 10.0.0.1 isp
 100.64.0.1 eth1.isp
-203.0.113.1 eth2.isp
+203.0.113.2 eth2.isp
 198.51.100.3 kali eth1.kali
 100.64.0.22 sensor eth1.sensor
 198.51.100.20 usr-ext eth1.usr_ext

@@ -33,33 +33,9 @@ fi
 #
 ip link set dev eth1 up
 set +e
-ip addr del 203.0.113.5/28 dev eth1 2>/dev/null
+ip addr del 100.64.0.22/28 dev eth1 2>/dev/null
 set -e
-ip addr add 203.0.113.5/28 dev eth1
+ip addr add 100.64.0.22/28 dev eth1
 sysctl -w net.ipv6.conf.eth1.disable_ipv6=1
 ip link set dev eth1 mtu 1500
-
-ip link set dev eth2 up
-set +e
-ip addr del 172.16.10.5/28 dev eth2 2>/dev/null
-set -e
-ip addr add 172.16.10.5/28 dev eth2
-sysctl -w net.ipv6.conf.eth2.disable_ipv6=1
-ip link set dev eth2 mtu 1500
-
-ip link set dev eth3 up
-set +e
-ip addr del 10.10.0.5/28 dev eth3 2>/dev/null
-set -e
-ip addr add 10.10.0.5/28 dev eth3
-sysctl -w net.ipv6.conf.eth3.disable_ipv6=1
-ip link set dev eth3 mtu 1500
-
-ip link set dev eth4 up
-set +e
-ip addr del 100.64.0.21/28 dev eth4 2>/dev/null
-set -e
-ip addr add 100.64.0.21/28 dev eth4
-sysctl -w net.ipv6.conf.eth4.disable_ipv6=1
-ip link set dev eth4 mtu 1500
 

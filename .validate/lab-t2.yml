@@ -1,0 +1,48 @@
+# lab-t2: esqueleto de red con OPNsense real (AG1-T2) — sustituye fwstub.
+# El nodo fw usa la imagen vrnetlab (opción B, docker-preferred):
+#   kind: generic_vm, image: vrnetlab/opnsense:26.7
+# vtnet0 = gestión (vrnetlab), vtnet1 = WAN, vtnet2 = DMZ, vtnet3 = LAN,
+# vtnet4 = mgmt del sensor. Posiciones idénticas a fwstub para TI-02/TI-04.
+#
+# Validar con: .venv/bin/netlab create topologies/lab-t2.yml
+
+defaults:
+  device: linux
+  provider: clab
+  providers.clab.attributes.node._keys:
+    env:
+    memory:
+    cpu:
+    privileged:
+    kind:
+    image:
+
+addressing:
+  wan:  {ipv4: 203.0.113.0/24, prefix: 28}
+  dmz:  {ipv4: 172.16.10.0/24, prefix: 28}
+  lan:  {ipv4: 10.10.0.0/24, prefix: 28}
+  ext:  {ipv4: 198.51.100.0/24, prefix: 28}
+  core: {ipv4: 100.64.0.0/24, prefix: 28}
+
+nodes:
+  isp:    {device: frr}
+  cgnat:  {device: linux}                        # masquerade en AG-2
+  kali:   {device: linux, image: kalilinux/kali-rolling}
+  usr_ext: {device: linux}
+  fw:     {device: unknown, image: vrnetlab/opnsense:26.7,
+           clab: {kind: generic_vm}}             # OPNsense VM (vrnetlab)
+  sensor: {device: linux, image: python:3.12-slim}  # placeholder; imagen real en AG-4
+  web:    {device: linux, image: nginx:alpine}
+  dns:    {device: linux, image: internetsystemsconsortium/bind9:9.18}
+  db:     {device: linux, image: postgres:16, clab: {env: {POSTGRES_PASSWORD: lab}}}
+  cli1:   {device: linux}
+  cli2:   {device: linux}
+
+links:
+- {cgnat: , kali: , pool: ext}
+- {cgnat: , usr_ext: , pool: ext}
+- {cgnat: , isp: , pool: core}
+- {isp: , fw: , pool: wan}
+- {fw: , web: , dns: , db: , pool: dmz}
+- {fw: , cli1: , cli2: , pool: lan}
+- {fw: , sensor: , pool: core}                 # gestión: API y syslog

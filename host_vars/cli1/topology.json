@@ -7,7 +7,7 @@
       "role": "stub",
       "type": "lan",
       "bridge": "topologies_6",
-      "name": "cli1 -> [fwstub,cli2]",
+      "name": "cli1 -> [fw,cli2]",
       "ifindex": 1,
       "ifname": "eth1",
       "mtu": 1500,
@@ -15,14 +15,17 @@
         {
           "ipv4": "10.10.0.5/28",
           "ifname": "eth3",
-          "node": "fwstub"
+          "node": "fw"
         },
         {
           "ipv4": "10.10.0.11/28",
           "ifname": "eth1",
           "node": "cli2"
         }
-      ]
+      ],
+      "gateway": {
+        "ipv4": "10.10.0.5/28"
+      }
     }
   ],
   "clab": {
@@ -69,7 +72,72 @@
   },
   "hostname": "clab-topologies-cli1",
   "routing": {
-    "static": []
+    "static": [
+      {
+        "ipv4": "10.10.0.0/24",
+        "nexthop": {
+          "ipv4": "10.10.0.5",
+          "intf": "eth1",
+          "idx": 0
+        }
+      },
+      {
+        "ipv4": "10.0.0.0/24",
+        "nexthop": {
+          "ipv4": "10.10.0.5",
+          "intf": "eth1",
+          "idx": 0
+        }
+      },
+      {
+        "ipv4": "10.1.0.0/16",
+        "nexthop": {
+          "ipv4": "10.10.0.5",
+          "intf": "eth1",
+          "idx": 0
+        }
+      },
+      {
+        "ipv4": "10.2.0.0/24",
+        "nexthop": {
+          "ipv4": "10.10.0.5",
+          "intf": "eth1",
+          "idx": 0
+        }
+      },
+      {
+        "ipv4": "203.0.113.0/24",
+        "nexthop": {
+          "ipv4": "10.10.0.5",
+          "intf": "eth1",
+          "idx": 0
+        }
+      },
+      {
+        "ipv4": "172.16.10.0/24",
+        "nexthop": {
+          "ipv4": "10.10.0.5",
+          "intf": "eth1",
+          "idx": 0
+        }
+      },
+      {
+        "ipv4": "198.51.100.0/24",
+        "nexthop": {
+          "ipv4": "10.10.0.5",
+          "intf": "eth1",
+          "idx": 0
+        }
+      },
+      {
+        "ipv4": "100.64.0.0/24",
+        "nexthop": {
+          "ipv4": "10.10.0.5",
+          "intf": "eth1",
+          "idx": 0
+        }
+      }
+    ]
   },
   "module": [
     "routing"

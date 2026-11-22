@@ -34,6 +34,11 @@ verify: ## Re-ejecuta una prueba desde snapshot limpio y compara (verificación 
 rules-snapshot: ## Fija la instantánea de reglas de Suricata (versión + fecha → suricata/)
 	$(BIN)python tools/rules_snapshot.py
 
+images: ## Construye las imágenes personalizadas del lab (kali, sensor, db — ADR-0003)
+	docker build -t lab-kali:2026.11 images/kali
+	docker build -t lab-sensor:0.1.0 images/sensor
+	docker build -t lab-db:16 images/db
+
 up: ## Levanta el laboratorio completo (topología + OPNsense + playbooks)
 	$(BIN)python tools/lab_up.py
 

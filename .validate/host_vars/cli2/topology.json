@@ -1,0 +1,149 @@
+{
+  "interfaces": [
+    {
+      "ipv4": "10.10.0.11/28",
+      "pool": "lan",
+      "linkindex": 6,
+      "role": "stub",
+      "type": "lan",
+      "bridge": "validate_6",
+      "name": "cli2 -> [fw,cli1]",
+      "ifindex": 1,
+      "ifname": "eth1",
+      "mtu": 1500,
+      "neighbors": [
+        {
+          "ipv4": "10.10.0.5/28",
+          "ifname": "eth3",
+          "node": "fw"
+        },
+        {
+          "ipv4": "10.10.0.10/28",
+          "ifname": "eth1",
+          "node": "cli1"
+        }
+      ],
+      "gateway": {
+        "ipv4": "10.10.0.5/28"
+      }
+    }
+  ],
+  "clab": {
+    "kind": "linux",
+    "config_templates": [
+      {
+        "source": "initial",
+        "target": "",
+        "mode": "ns"
+      },
+      {
+        "source": "routing",
+        "target": "",
+        "mode": "ns"
+      },
+      {
+        "source": "hosts",
+        "target": "/etc/hosts",
+        "mode": "shared"
+      }
+    ],
+    "binds": [
+      {
+        "target": "/etc/hosts",
+        "source": "node_files/-shared-hosts",
+        "mode": "ro"
+      }
+    ]
+  },
+  "box": "python:3.13-alpine",
+  "role": "host",
+  "mtu": 1500,
+  "_node_config": {
+    "initial": ":ns",
+    "routing": ":ns"
+  },
+  "af": {
+    "ipv4": true
+  },
+  "mgmt": {
+    "ifname": "eth0",
+    "mac": "ca:fe:00:0b:00:00",
+    "ipv4": "192.168.121.111"
+  },
+  "hostname": "clab-validate-cli2",
+  "routing": {
+    "static": [
+      {
+        "ipv4": "10.10.0.0/24",
+        "nexthop": {
+          "ipv4": "10.10.0.5",
+          "intf": "eth1",
+          "idx": 0
+        }
+      },
+      {
+        "ipv4": "10.0.0.0/24",
+        "nexthop": {
+          "ipv4": "10.10.0.5",
+          "intf": "eth1",
+          "idx": 0
+        }
+      },
+      {
+        "ipv4": "10.1.0.0/16",
+        "nexthop": {
+          "ipv4": "10.10.0.5",
+          "intf": "eth1",
+          "idx": 0
+        }
+      },
+      {
+        "ipv4": "10.2.0.0/24",
+        "nexthop": {
+          "ipv4": "10.10.0.5",
+          "intf": "eth1",
+          "idx": 0
+        }
+      },
+      {
+        "ipv4": "203.0.113.0/24",
+        "nexthop": {
+          "ipv4": "10.10.0.5",
+          "intf": "eth1",
+          "idx": 0
+        }
+      },
+      {
+        "ipv4": "172.16.10.0/24",
+        "nexthop": {
+          "ipv4": "10.10.0.5",
+          "intf": "eth1",
+          "idx": 0
+        }
+      },
+      {
+        "ipv4": "198.51.100.0/24",
+        "nexthop": {
+          "ipv4": "10.10.0.5",
+          "intf": "eth1",
+          "idx": 0
+        }
+      },
+      {
+        "ipv4": "100.64.0.0/24",
+        "nexthop": {
+          "ipv4": "10.10.0.5",
+          "intf": "eth1",
+          "idx": 0
+        }
+      }
+    ]
+  },
+  "module": [
+    "routing"
+  ],
+  "netlab_ansible_skip_module": [
+    "initial",
+    "routing"
+  ]
+}

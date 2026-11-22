@@ -1,0 +1,20 @@
+{
+  "features": {
+    "bfd": {},
+    "bgp": {},
+    "evpn": {},
+    "gateway": {},
+    "isis": {},
+    "mpls": {},
+    "ospf": {},
+    "sr": {},
+    "srv6": {},
+    "vlan": {},
+    "vrf": {
+      "ospfv2": true,
+      "ospfv3": true,
+      "bgp": true
+    },
+    "vxlan": {}
+  }
+}

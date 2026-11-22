@@ -27,17 +27,11 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 from tools.clab import clab_container  # noqa: E402
 
-TOPOLOGY = REPO / "topologies" / "lab-t1.yml"
+import os
+TOPOLOGY = REPO / "topologies" / os.environ.get("LAB_TOPO", "lab-t1.yml")
 
 # Nodos enrutadores (fw sustituirá a fwstub cuando entre OPNsense, AG1-T2)
 ROUTER_NODES = ["cgnat", "fwstub", "fw", "isp"]
-# Nodos debian sin ping/ip de fábrica
-PING_INSTALL = {
-    "kali": "apt-get update -qq && apt-get install -y -qq iputils-ping iproute2",
-    "sensor": "apt-get update -qq && apt-get install -y -qq iputils-ping iproute2",
-    "db": "apt-get update -qq && apt-get install -y -qq iputils-ping iproute2",
-}
-
 # Prefijos que cada host de una sola interfaz necesita alcanzar; el next-hop
 # se resuelve por subred compartida /28 en tiempo de ejecución.
 # ext secundaria = la subred del otro enlace de cgnat (kali↔usr_ext).
@@ -59,11 +53,12 @@ HOST_ROUTES = {
     "cli2": ["198.51.100.0/24", "203.0.113.0/24", "100.64.0.0/24",
              "172.16.10.0/24"],
 }
-# Para el isp (frr): prefijo → qué router es el next-hop semánticamente.
+# Para el isp (frr): prefijo → router(es) candidatos del next-hop
+# (fw sustituye a fwstub en lab-t2; se elige el primero que exista).
 ISP_ROUTES = {
-    "198.51.100.0/24": "cgnat",    # ext → cgnat (por el enlace core)
-    "172.16.10.0/24": "fwstub",    # dmz → fwstub (por el enlace wan)
-    "10.10.0.0/24": "fwstub",      # lan → fwstub (por el enlace wan)
+    "198.51.100.0/24": ["cgnat"],            # ext → cgnat (enlace core)
+    "172.16.10.0/24": ["fw", "fwstub"],      # dmz → firewall (enlace wan)
+    "10.10.0.0/24": ["fw", "fwstub"],        # lan → firewall (enlace wan)
 }
 
 
@@ -116,12 +111,6 @@ def main() -> int:
             sh(["sudo", "-n", "docker", "exec", container,
                 "sysctl", "-w", "net.ipv4.ip_forward=1"], check=False)
 
-    for node, install in PING_INSTALL.items():
-        container = clab_container(node)
-        if container:
-            sh(["sudo", "-n", "docker", "exec", container,
-                "sh", "-c", install], check=True)
-
     for node, prefixes in HOST_ROUTES.items():
         container = clab_container(node)
         if not container:
@@ -140,8 +129,9 @@ def main() -> int:
     if isp_container:
         isp_ips = _all_ips(isp_container)
         vty_routes = []
-        for prefix, router in ISP_ROUTES.items():
-            r_container = clab_container(router)
+        for prefix, candidates in ISP_ROUTES.items():
+            r_container = next((clab_container(r) for r in candidates
+                                if clab_container(r)), None)
             if not r_container:
                 continue
             # next-hop del router en la subred compartida con el isp

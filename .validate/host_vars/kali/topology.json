@@ -1,0 +1,76 @@
+{
+  "interfaces": [
+    {
+      "ipv4": "198.51.100.3/28",
+      "pool": "ext",
+      "linkindex": 1,
+      "role": "stub",
+      "type": "lan",
+      "bridge": "validate_1",
+      "name": "kali -> cgnat",
+      "ifindex": 1,
+      "ifname": "eth1",
+      "mtu": 1500,
+      "neighbors": [
+        {
+          "ipv4": "198.51.100.2/28",
+          "ifname": "eth1",
+          "node": "cgnat"
+        }
+      ]
+    }
+  ],
+  "clab": {
+    "kind": "linux",
+    "config_templates": [
+      {
+        "source": "initial",
+        "target": "",
+        "mode": "ns"
+      },
+      {
+        "source": "routing",
+        "target": "",
+        "mode": "ns"
+      },
+      {
+        "source": "hosts",
+        "target": "/etc/hosts",
+        "mode": "shared"
+      }
+    ],
+    "binds": [
+      {
+        "target": "/etc/hosts",
+        "source": "node_files/-shared-hosts",
+        "mode": "ro"
+      }
+    ]
+  },
+  "box": "kalilinux/kali-rolling",
+  "role": "host",
+  "mtu": 1500,
+  "_node_config": {
+    "initial": ":ns",
+    "routing": ":ns"
+  },
+  "af": {
+    "ipv4": true
+  },
+  "mgmt": {
+    "ifname": "eth0",
+    "mac": "ca:fe:00:03:00:00",
+    "ipv4": "192.168.121.103"
+  },
+  "hostname": "clab-validate-kali",
+  "routing": {
+    "static": []
+  },
+  "module": [
+    "routing"
+  ],
+  "netlab_ansible_skip_module": [
+    "initial",
+    "routing"
+  ]
+}

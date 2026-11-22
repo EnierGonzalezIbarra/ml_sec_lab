@@ -115,8 +115,8 @@ interface eth1
 !
 interface eth2
  no shutdown
- description isp -> fwstub [stub]
- ip address 203.0.113.1/28
+ description isp -> fw
+ ip address 203.0.113.2/28
 !
 do write
 CONFIG

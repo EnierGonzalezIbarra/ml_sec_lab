@@ -6,7 +6,7 @@
       "prefix": "clab",
       "mgmt": {
         "network": "netlab_mgmt",
-        "bridge": "br-04b10a15999f",
+        "bridge": "br-8185954a797b",
         "ipv4-subnet": "192.168.121.0/24",
         "ipv4-gw": "192.168.121.1",
         "ipv6-subnet": "fd00:df:1ab::/64",
@@ -18,7 +18,7 @@
       }
     }
   },
-  "ssh-pub-keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPO5QYiRGZBViOAKIs2FaLUgZ4Dse7LuUL6QVV8tKWZb","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKf4TP4+ZGnG5M2MtSlUpEtWeykc4O0Hd325/rBJBGCH","ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCXHM+P69/rl45ceDLYOuqiuI/0CcpygsJlyG/47ewUSDW46RK2W0M1n7rBDZOwTK9EWaE8b17M7tFZXaCfC9mHDsz7rp5XuAgm+Fo9eZxAEht1zayAKfq/2K6XyeBaLMFve8851b7T6jcNjk+5JzHhk8ZmiozC0uwAB8n9KdM4DQOpOYzrwZpgfRsGVqUlBe3wz/rbV+lnz69976DXLwTWeNrC4pnIynZqJ7uESTTOPvb5wLzR685DizULdPQJRs05BlY3N3GsaKPGWvG1ZZWTqacKue6+5ruKOs0akQBx0GHhHGJ9rSF1z8jdmuVt+T94IUGyambeOc8mViviTzWfHZZMZKng3re3tP/aq2zI/9+2Rrld/5eAe+kx+iW4lFkWk9TkgkFa89Y4s7E2CVcyGIL6UuL59i0T1yky3rS2VxKRxAV95cylNSH3qKU5kLB+CwbUSVfFegw+wtscp9L1tlsHsqxV/lcK0OFETzZfhG9lvU1XQFFtestm+MBkS4HfxhTIst07RvwSy7RQAZCHFx2yYE23Xokr6HybsQvdgGE3LQPAY/WWGP3A1UpjJWQoWpDwOtEaAvnZz5Y+2qUhGZs+Z1JhmjJpIClGwljxoaN6evVlsw76gdY3G+f7J/jdh4QKmnFsDZQ5Qn7qq8AZzVtp9x7+kzstt/LN+vuGUw==","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAH/l1RIAHfzRJonoQzVdveYEG9R7h4Mp3NP9f6bkli9","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL/YPyQ6PRfXGgjALwTsyOLkZ/xDbrQynipuge1G8oIG","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPfmgrl1uCgV1omYCSgwMyOrk4pdKWDNrvV/Zuf83CCk","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMno53RuQkbFwcu0BAXrLct4i9voE8eY1W2xdkak52fK","ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC6kG8evz6Jq+tBWbMaKw/Gbx9fBDc/eJcjF1SP6aoxYyJhIppcqHHqLVFt0k/Mb2sI6dhllQ8qcKFNZQB2LMIfm9i1UnK7r0WDXg2s9ncSNZGLTATp38L3UwZvgQ5EltzuMYZV3hnFBQGtcUZsq4Ha5KgsMV8EntkwM2Ge1aOxlQI9p45XiXiFoLEQ35Sc0tKs/0of1yQUxHeYXu9Ow5i8pJcKZ480E4Ltm1cFg52/SOl5OhYywlAKGZWTzGuOCt48V1eUP2OIy5TRSpaacft5woj8zjUt1rBQyAkTPAsjQk8C50OjDxvmwfchFXezPSGyEKf6gGw6yze/tGR5z4YyVdVa31s1qt1fyl4BMIUAfX+c+9/8HDPU6GnJLk02zMcV9+GZxEr6VLmfxXOUcyAZtb8LS+uN7huQamQRI7DMIS4OBOnClwKOuUxUCp6bw+4ax3WBVSBOhUi7y/oKBASp3Y3nXbCUMxX+rC7DYCQqeIvpG+OScVkufzMJH7mI5OU="],
+  "ssh-pub-keys": ["ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCXHM+P69/rl45ceDLYOuqiuI/0CcpygsJlyG/47ewUSDW46RK2W0M1n7rBDZOwTK9EWaE8b17M7tFZXaCfC9mHDsz7rp5XuAgm+Fo9eZxAEht1zayAKfq/2K6XyeBaLMFve8851b7T6jcNjk+5JzHhk8ZmiozC0uwAB8n9KdM4DQOpOYzrwZpgfRsGVqUlBe3wz/rbV+lnz69976DXLwTWeNrC4pnIynZqJ7uESTTOPvb5wLzR685DizULdPQJRs05BlY3N3GsaKPGWvG1ZZWTqacKue6+5ruKOs0akQBx0GHhHGJ9rSF1z8jdmuVt+T94IUGyambeOc8mViviTzWfHZZMZKng3re3tP/aq2zI/9+2Rrld/5eAe+kx+iW4lFkWk9TkgkFa89Y4s7E2CVcyGIL6UuL59i0T1yky3rS2VxKRxAV95cylNSH3qKU5kLB+CwbUSVfFegw+wtscp9L1tlsHsqxV/lcK0OFETzZfhG9lvU1XQFFtestm+MBkS4HfxhTIst07RvwSy7RQAZCHFx2yYE23Xokr6HybsQvdgGE3LQPAY/WWGP3A1UpjJWQoWpDwOtEaAvnZz5Y+2qUhGZs+Z1JhmjJpIClGwljxoaN6evVlsw76gdY3G+f7J/jdh4QKmnFsDZQ5Qn7qq8AZzVtp9x7+kzstt/LN+vuGUw==","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAH/l1RIAHfzRJonoQzVdveYEG9R7h4Mp3NP9f6bkli9","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL/YPyQ6PRfXGgjALwTsyOLkZ/xDbrQynipuge1G8oIG","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPfmgrl1uCgV1omYCSgwMyOrk4pdKWDNrvV/Zuf83CCk","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMno53RuQkbFwcu0BAXrLct4i9voE8eY1W2xdkak52fK","ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC6kG8evz6Jq+tBWbMaKw/Gbx9fBDc/eJcjF1SP6aoxYyJhIppcqHHqLVFt0k/Mb2sI6dhllQ8qcKFNZQB2LMIfm9i1UnK7r0WDXg2s9ncSNZGLTATp38L3UwZvgQ5EltzuMYZV3hnFBQGtcUZsq4Ha5KgsMV8EntkwM2Ge1aOxlQI9p45XiXiFoLEQ35Sc0tKs/0of1yQUxHeYXu9Ow5i8pJcKZ480E4Ltm1cFg52/SOl5OhYywlAKGZWTzGuOCt48V1eUP2OIy5TRSpaacft5woj8zjUt1rBQyAkTPAsjQk8C50OjDxvmwfchFXezPSGyEKf6gGw6yze/tGR5z4YyVdVa31s1qt1fyl4BMIUAfX+c+9/8HDPU6GnJLk02zMcV9+GZxEr6VLmfxXOUcyAZtb8LS+uN7huQamQRI7DMIS4OBOnClwKOuUxUCp6bw+4ax3WBVSBOhUi7y/oKBASp3Y3nXbCUMxX+rC7DYCQqeIvpG+OScVkufzMJH7mI5OU=","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPO5QYiRGZBViOAKIs2FaLUgZ4Dse7LuUL6QVV8tKWZb","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKf4TP4+ZGnG5M2MtSlUpEtWeykc4O0Hd325/rBJBGCH"],
   "nodes": {
     "cgnat": {
       "index": "0",
@@ -38,8 +38,8 @@
       "mac-address": "",
       "labels": {
         "clab-git-branch": "main",
-        "clab-git-hash": "79acf4b",
-        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-git-hash": "b9e7b37",
+        "clab-mgmt-net-bridge": "br-8185954a797b",
         "clab-node-group": "netlab_no_reload,netlab_no_collect",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/cgnat",
@@ -71,8 +71,8 @@
       "mac-address": "",
       "labels": {
         "clab-git-branch": "main",
-        "clab-git-hash": "79acf4b",
-        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-git-hash": "b9e7b37",
+        "clab-mgmt-net-bridge": "br-8185954a797b",
         "clab-node-group": "netlab_no_reload,netlab_no_collect",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/cli1",
@@ -104,8 +104,8 @@
       "mac-address": "",
       "labels": {
         "clab-git-branch": "main",
-        "clab-git-hash": "79acf4b",
-        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-git-hash": "b9e7b37",
+        "clab-mgmt-net-bridge": "br-8185954a797b",
         "clab-node-group": "netlab_no_reload,netlab_no_collect",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/cli2",
@@ -132,13 +132,13 @@
       "mgmt-intf": "",
       "mgmt-ipv4-address": "192.168.121.109",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "fd00:df:1ab::4",
+      "mgmt-ipv6-address": "fd00:df:1ab::7",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
         "clab-git-branch": "main",
-        "clab-git-hash": "79acf4b",
-        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-git-hash": "b9e7b37",
+        "clab-mgmt-net-bridge": "br-8185954a797b",
         "clab-node-group": "netlab_no_reload,netlab_no_collect",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/db",
@@ -171,13 +171,13 @@
       "mgmt-intf": "",
       "mgmt-ipv4-address": "192.168.121.108",
       "mgmt-ipv4-prefix-length": 24,
-      "mgmt-ipv6-address": "fd00:df:1ab::7",
+      "mgmt-ipv6-address": "fd00:df:1ab::4",
       "mgmt-ipv6-prefix-length": 64,
       "mac-address": "",
       "labels": {
         "clab-git-branch": "main",
-        "clab-git-hash": "79acf4b",
-        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-git-hash": "b9e7b37",
+        "clab-mgmt-net-bridge": "br-8185954a797b",
         "clab-node-group": "netlab_no_reload,netlab_no_collect",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/dns",
@@ -189,6 +189,12 @@
         "containerlab": "topologies"
       },
       "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 953,
+          "protocol": "tcp"
+        },
         {
           "host-ip": "",
           "host-port": 0,
@@ -212,24 +218,18 @@
           "host-port": 0,
           "port": 853,
           "protocol": "tcp"
-        },
-        {
-          "host-ip": "",
-          "host-port": 0,
-          "port": 953,
-          "protocol": "tcp"
         }
       ]
     },
-    "fwstub": {
+    "fw": {
       "index": "5",
-      "shortname": "fwstub",
-      "longname": "clab-topologies-fwstub",
-      "fqdn": "fwstub.topologies.io",
-      "group": "netlab_no_reload,netlab_no_collect",
-      "labdir": "/home/enier/Projects/ia/lab/clab-topologies/fwstub",
-      "kind": "linux",
-      "image": "python:3.13-alpine",
+      "shortname": "fw",
+      "longname": "clab-topologies-fw",
+      "fqdn": "fw.topologies.io",
+      "group": "netlab_no_reload,netlab_no_collect,unprovisioned",
+      "labdir": "/home/enier/Projects/ia/lab/clab-topologies/fw",
+      "kind": "generic_vm",
+      "image": "vrnetlab/opnsense:26.7",
       "mgmt-net": "netlab_mgmt",
       "mgmt-intf": "",
       "mgmt-ipv4-address": "192.168.121.105",
@@ -239,19 +239,643 @@
       "mac-address": "",
       "labels": {
         "clab-git-branch": "main",
-        "clab-git-hash": "79acf4b",
-        "clab-mgmt-net-bridge": "br-04b10a15999f",
-        "clab-node-group": "netlab_no_reload,netlab_no_collect",
-        "clab-node-kind": "linux",
-        "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/fwstub",
-        "clab-node-longname": "clab-topologies-fwstub",
-        "clab-node-name": "fwstub",
+        "clab-git-hash": "b9e7b37",
+        "clab-mgmt-net-bridge": "br-8185954a797b",
+        "clab-node-group": "netlab_no_reload,netlab_no_collect,unprovisioned",
+        "clab-node-kind": "generic_vm",
+        "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/fw",
+        "clab-node-longname": "clab-topologies-fw",
+        "clab-node-name": "fw",
         "clab-node-type": "",
         "clab-owner": "enier",
         "clab-topo-file": "/home/enier/Projects/ia/lab/clab.yml",
         "containerlab": "topologies"
       },
       "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10012,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10031,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10033,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10034,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10040,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10083,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10097,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10098,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10025,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10002,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10006,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10037,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10061,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10070,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10084,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10087,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10021,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10038,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10064,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10068,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10071,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10072,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10090,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10007,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10044,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10051,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10058,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10073,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10076,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10003,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10010,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10024,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10043,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10053,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10081,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10001,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10029,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10099,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10015,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10045,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10063,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10066,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10069,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10077,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10019,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10049,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10057,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10059,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10062,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10074,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10079,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10086,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10004,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10009,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10016,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10032,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10093,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10017,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10020,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10028,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10036,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10050,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10067,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10082,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10091,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10018,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10039,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10042,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10047,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10048,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10088,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10092,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10095,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10054,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10013,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10026,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10027,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10030,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10041,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10080,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10094,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10008,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10022,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10056,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10060,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10096,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 5000,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10014,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10023,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10035,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10046,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10055,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10078,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10085,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10089,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10000,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10005,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10011,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10052,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10065,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 10075,
+          "protocol": "tcp"
+        }
       ]
     },
     "isp": {
@@ -272,8 +896,8 @@
       "mac-address": "",
       "labels": {
         "clab-git-branch": "main",
-        "clab-git-hash": "79acf4b",
-        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-git-hash": "b9e7b37",
+        "clab-mgmt-net-bridge": "br-8185954a797b",
         "clab-node-group": "",
         "clab-node-kind": "frr",
         "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/isp",
@@ -305,8 +929,8 @@
       "mac-address": "",
       "labels": {
         "clab-git-branch": "main",
-        "clab-git-hash": "79acf4b",
-        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-git-hash": "b9e7b37",
+        "clab-mgmt-net-bridge": "br-8185954a797b",
         "clab-node-group": "netlab_no_reload,netlab_no_collect",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/kali",
@@ -338,8 +962,8 @@
       "mac-address": "",
       "labels": {
         "clab-git-branch": "main",
-        "clab-git-hash": "79acf4b",
-        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-git-hash": "b9e7b37",
+        "clab-mgmt-net-bridge": "br-8185954a797b",
         "clab-node-group": "netlab_no_reload,netlab_no_collect",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/sensor",
@@ -371,8 +995,8 @@
       "mac-address": "",
       "labels": {
         "clab-git-branch": "main",
-        "clab-git-hash": "79acf4b",
-        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-git-hash": "b9e7b37",
+        "clab-mgmt-net-bridge": "br-8185954a797b",
         "clab-node-group": "",
         "clab-node-kind": "bridge",
         "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/topologies_5",
@@ -404,8 +1028,8 @@
       "mac-address": "",
       "labels": {
         "clab-git-branch": "main",
-        "clab-git-hash": "79acf4b",
-        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-git-hash": "b9e7b37",
+        "clab-mgmt-net-bridge": "br-8185954a797b",
         "clab-node-group": "",
         "clab-node-kind": "bridge",
         "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/topologies_6",
@@ -437,8 +1061,8 @@
       "mac-address": "",
       "labels": {
         "clab-git-branch": "main",
-        "clab-git-hash": "79acf4b",
-        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-git-hash": "b9e7b37",
+        "clab-mgmt-net-bridge": "br-8185954a797b",
         "clab-node-group": "netlab_no_reload,netlab_no_collect",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/usr_ext",
@@ -470,8 +1094,8 @@
       "mac-address": "",
       "labels": {
         "clab-git-branch": "main",
-        "clab-git-hash": "79acf4b",
-        "clab-mgmt-net-bridge": "br-04b10a15999f",
+        "clab-git-hash": "b9e7b37",
+        "clab-mgmt-net-bridge": "br-8185954a797b",
         "clab-node-group": "netlab_no_reload,netlab_no_collect",
         "clab-node-kind": "linux",
         "clab-node-lab-dir": "/home/enier/Projects/ia/lab/clab-topologies/web",
@@ -498,13 +1122,13 @@
         "a": {
           "node": "cgnat",
           "interface": "eth1",
-          "mac": "aa:c1:ab:89:0d:3c",
+          "mac": "aa:c1:ab:dc:d9:8d",
           "peer": "z"
         },
         "z": {
           "node": "kali",
           "interface": "eth1",
-          "mac": "aa:c1:ab:9b:4e:35",
+          "mac": "aa:c1:ab:9d:d4:a9",
           "peer": "a"
         }
       }
@@ -514,13 +1138,13 @@
         "a": {
           "node": "cgnat",
           "interface": "eth2",
-          "mac": "aa:c1:ab:4e:5e:c8",
+          "mac": "aa:c1:ab:e4:bb:c0",
           "peer": "z"
         },
         "z": {
           "node": "usr_ext",
           "interface": "eth1",
-          "mac": "aa:c1:ab:63:41:e9",
+          "mac": "aa:c1:ab:bf:b1:63",
           "peer": "a"
         }
       }
@@ -530,13 +1154,13 @@
         "a": {
           "node": "isp",
           "interface": "eth1",
-          "mac": "aa:c1:ab:aa:a5:69",
+          "mac": "aa:c1:ab:18:d5:42",
           "peer": "z"
         },
         "z": {
           "node": "cgnat",
           "interface": "eth3",
-          "mac": "aa:c1:ab:f0:79:94",
+          "mac": "aa:c1:ab:28:a3:ca",
           "peer": "a"
         }
       }
@@ -546,13 +1170,13 @@
         "a": {
           "node": "isp",
           "interface": "eth2",
-          "mac": "aa:c1:ab:0a:c4:a9",
+          "mac": "aa:c1:ab:c5:5c:14",
           "peer": "z"
         },
         "z": {
-          "node": "fwstub",
+          "node": "fw",
           "interface": "eth1",
-          "mac": "aa:c1:ab:f5:2f:c3",
+          "mac": "aa:c1:ab:b8:db:5a",
           "peer": "a"
         }
       }
@@ -560,15 +1184,15 @@
     {
       "endpoints": {
         "a": {
-          "node": "fwstub",
+          "node": "fw",
           "interface": "eth2",
-          "mac": "aa:c1:ab:b2:b5:e7",
+          "mac": "aa:c1:ab:74:e7:4d",
           "peer": "z"
         },
         "z": {
           "node": "topologies_5",
           "interface": "bni0n5i2",
-          "mac": "aa:c1:ab:7f:01:ed",
+          "mac": "aa:c1:ab:6c:6d:40",
           "peer": "a"
         }
       }
@@ -578,13 +1202,13 @@
         "a": {
           "node": "web",
           "interface": "eth1",
-          "mac": "aa:c1:ab:76:99:41",
+          "mac": "aa:c1:ab:94:fc:01",
           "peer": "z"
         },
         "z": {
           "node": "topologies_5",
           "interface": "bni0n7i1",
-          "mac": "aa:c1:ab:30:6c:5e",
+          "mac": "aa:c1:ab:6a:2c:9a",
           "peer": "a"
         }
       }
@@ -594,13 +1218,13 @@
         "a": {
           "node": "dns",
           "interface": "eth1",
-          "mac": "aa:c1:ab:47:4f:91",
+          "mac": "aa:c1:ab:4f:7c:67",
           "peer": "z"
         },
         "z": {
           "node": "topologies_5",
           "interface": "bni0n8i1",
-          "mac": "aa:c1:ab:63:e0:8d",
+          "mac": "aa:c1:ab:4e:fe:0a",
           "peer": "a"
         }
       }
@@ -610,13 +1234,13 @@
         "a": {
           "node": "db",
           "interface": "eth1",
-          "mac": "aa:c1:ab:7d:57:a9",
+          "mac": "aa:c1:ab:d5:1b:9b",
           "peer": "z"
         },
         "z": {
           "node": "topologies_5",
           "interface": "bni0n9i1",
-          "mac": "aa:c1:ab:5d:01:b1",
+          "mac": "aa:c1:ab:6d:39:a4",
           "peer": "a"
         }
       }
@@ -624,15 +1248,15 @@
     {
       "endpoints": {
         "a": {
-          "node": "fwstub",
+          "node": "fw",
           "interface": "eth3",
-          "mac": "aa:c1:ab:6e:f9:cd",
+          "mac": "aa:c1:ab:13:e2:1e",
           "peer": "z"
         },
         "z": {
           "node": "topologies_6",
           "interface": "bni0n5i3",
-          "mac": "aa:c1:ab:a2:d8:fc",
+          "mac": "aa:c1:ab:c7:77:c9",
           "peer": "a"
         }
       }
@@ -642,13 +1266,13 @@
         "a": {
           "node": "cli1",
           "interface": "eth1",
-          "mac": "aa:c1:ab:56:24:b5",
+          "mac": "aa:c1:ab:9b:3a:0d",
           "peer": "z"
         },
         "z": {
           "node": "topologies_6",
           "interface": "bni0n10i1",
-          "mac": "aa:c1:ab:d1:62:5a",
+          "mac": "aa:c1:ab:fa:c1:25",
           "peer": "a"
         }
       }
@@ -658,13 +1282,13 @@
         "a": {
           "node": "cli2",
           "interface": "eth1",
-          "mac": "aa:c1:ab:4b:f1:2d",
+          "mac": "aa:c1:ab:42:fe:e1",
           "peer": "z"
         },
         "z": {
           "node": "topologies_6",
           "interface": "bni0n11i1",
-          "mac": "aa:c1:ab:af:e3:3f",
+          "mac": "aa:c1:ab:0a:99:90",
           "peer": "a"
         }
       }
@@ -672,15 +1296,15 @@
     {
       "endpoints": {
         "a": {
-          "node": "fwstub",
+          "node": "fw",
           "interface": "eth4",
-          "mac": "aa:c1:ab:2a:10:b8",
+          "mac": "aa:c1:ab:40:32:b2",
           "peer": "z"
         },
         "z": {
           "node": "sensor",
           "interface": "eth1",
-          "mac": "aa:c1:ab:2f:5c:0b",
+          "mac": "aa:c1:ab:f5:0b:ac",
           "peer": "a"
         }
       }

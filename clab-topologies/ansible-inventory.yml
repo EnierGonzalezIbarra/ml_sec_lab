@@ -19,6 +19,14 @@ all:
       hosts:
         clab-topologies-isp:
           ansible_host: 192.168.121.101
+    generic_vm:
+      vars:
+        # ansible_connection: set ansible_connection variable if required
+        ansible_user: clab
+        ansible_password: clab@123
+      hosts:
+        clab-topologies-fw:
+          ansible_host: 192.168.121.105
     linux:
       hosts:
         clab-topologies-cgnat:
@@ -31,8 +39,6 @@ all:
           ansible_host: 192.168.121.109
         clab-topologies-dns:
           ansible_host: 192.168.121.108
-        clab-topologies-fwstub:
-          ansible_host: 192.168.121.105
         clab-topologies-kali:
           ansible_host: 192.168.121.103
         clab-topologies-sensor:

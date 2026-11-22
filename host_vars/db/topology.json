@@ -63,7 +63,7 @@
       }
     }
   ],
-  "box": "postgres:16",
+  "box": "lab-db:16",
   "role": "host",
   "mtu": 1500,
   "_node_config": {

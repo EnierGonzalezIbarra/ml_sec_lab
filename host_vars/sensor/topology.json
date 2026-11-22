@@ -50,7 +50,7 @@
       }
     ]
   },
-  "box": "python:3.12-slim",
+  "box": "lab-sensor:0.1.0",
   "role": "host",
   "mtu": 1500,
   "_node_config": {

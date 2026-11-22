@@ -47,7 +47,7 @@
       }
     ]
   },
-  "box": "kalilinux/kali-rolling",
+  "box": "lab-kali:2026.11",
   "role": "host",
   "mtu": 1500,
   "_node_config": {

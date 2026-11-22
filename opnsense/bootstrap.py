@@ -220,6 +220,30 @@ def edit_config(xml: str, isp_wan: str) -> str:
     return xml
 
 
+EXPECTED = {
+    "ifaces": {"vtnet1": "203.0.113.1", "vtnet2": "172.16.10.5",
+               "vtnet3": "10.10.0.5", "vtnet4": "100.64.0.21"},
+    "routes": ["198.51.100.0/24", "100.64.0.0/24"],
+}
+
+
+def verify_state(c) -> dict:
+    """Estado esperado post-bootstrap; cada clave es un check PASS/FAIL."""
+    res = {}
+    for vtnet, ip in EXPECTED["ifaces"].items():
+        out = run(c, f"ifconfig {vtnet} | grep 'inet {ip} '")
+        res[f"iface_{vtnet}_{ip}"] = bool(out)
+    for net in EXPECTED["routes"]:
+        out = run(c, f"netstat -rn -f inet | grep -c '{net}'")
+        res[f"route_{net}"] = int(out or "0") > 0
+    res["ping_isp"] = "0.0% packet loss" in run(c, "ping -c 2 -t 3 203.0.113.2")
+    res["ping_web"] = "0.0% packet loss" in run(c, "ping -c 2 -t 3 172.16.10.7")
+    res["sshd_section"] = run(c, "grep -c '<sshd>' /conf/config.xml") not in ("", "0")
+    res["lab_rules_config"] = run(c, "grep -c 'LAB allow-all' /conf/config.xml") == "4"
+    res["opt_sections"] = run(c, "grep -c '<opt[123]>' /conf/config.xml") == "3"
+    return res
+
+
 def main() -> int:
     plan = {}
     for vtnet, descr in [("vtnet1", "wan"), ("vtnet2", "DMZ"),

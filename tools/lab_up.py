@@ -180,10 +180,15 @@ def main() -> int:
                 break
             print(f"  esperando healthcheck de fw ({h})…", flush=True)
             time.sleep(15)
-        # bootstrap v1 (ET) retirado: reescribir config.xml completo dejo la
-        # VM inservible una vez (2026-11-21). v2 (sed estilo launch.py) en
-        # opnsense/bootstrap.py — se ejecuta manualmente hasta validar.
-        pass
+        # captura del config de la VM fresca (baseline reproducible, ADR-0004)
+        stock = subprocess.run(
+            ["sudo", "-n", "docker", "exec", fw_container, "cat", "/conf/config.xml"],
+            capture_output=True, text=True)
+        if stock.stdout.startswith("<?xml"):
+            (REPO / "opnsense" / "config-stock-current.xml").write_text(stock.stdout)
+            print("  baseline capturado: opnsense/config-stock-current.xml")
+        # bootstrap v2 idempotente (ADR-0004)
+        sh([sys.executable, str(REPO / "opnsense" / "bootstrap.py")])
     sh([sys.executable, str(REPO / "tools" / "status.py")])
     return 0
 

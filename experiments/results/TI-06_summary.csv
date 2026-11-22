@@ -1,0 +1,2 @@
+exp_id,n_total,n_ok,git_sha,state_pass,state_total,idempotent,boot_wait_s
+TI-06,10,10,196bc1c,"{""mean"": 11.0, ""std"": 0.0, ""min"": 11.0, ""max"": 11.0, ""ci95"": 0.0}","{""mean"": 11.0, ""std"": 0.0, ""min"": 11.0, ""max"": 11.0, ""ci95"": 0.0}","{""mean"": 1.0, ""std"": 0.0, ""min"": 1.0, ""max"": 1.0, ""ci95"": 0.0}","{""mean"": 93.31, ""std"": 0.056765, ""min"": 93.2, ""max"": 93.4, ""ci95"": 0.040604}"

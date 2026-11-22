@@ -1,0 +1,2 @@
+exp_id,n_total,n_ok,git_sha,inspected,dropped,delivered_to_target,alerts_found
+TI-04,10,10,c343b65,"{""mean"": 1.0, ""std"": 0.0, ""min"": 1.0, ""max"": 1.0, ""ci95"": 0.0}","{""mean"": 0.0, ""std"": 0.0, ""min"": 0.0, ""max"": 0.0, ""ci95"": 0.0}","{""mean"": 1.0, ""std"": 0.0, ""min"": 1.0, ""max"": 1.0, ""ci95"": 0.0}","{""mean"": 1.0, ""std"": 0.0, ""min"": 1.0, ""max"": 1.0, ""ci95"": 0.0}"

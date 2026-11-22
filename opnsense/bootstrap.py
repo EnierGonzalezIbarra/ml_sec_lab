@@ -254,6 +254,12 @@ def main() -> int:
     print(f"plan: {plan}; gateway={isp_wan}", flush=True)
 
     c = ssh_connect()
+    # early-exit idempotente: estado ya aplicado → sin writes ni reboot
+    pre = verify_state(c)
+    if all(pre.values()):
+        print("  estado ya aplicado (verify_state 11/11 PASS); sin reboot")
+        c.close()
+        return 0
     print("  backup en VM:", run(c, f"cp {CONFIG_PATH} {BACKUP_PATH}"))
     sftp = c.open_sftp()
     with sftp.open(CONFIG_PATH) as f:
@@ -277,8 +283,10 @@ def main() -> int:
 
     time.sleep(120)
     c = ssh_connect(retries=40)  # boot completo de OPNsense ~2-4 min
-    # FreeBSD ifconfig NO acepta varias interfaces por invocación
-    v = run(c, "for v in vtnet1 vtnet2 vtnet3 vtnet4; do ifconfig $v | grep 'inet '; done")
+    # FreeBSD ifconfig NO acepta varias interfaces por invocación; además el
+    # shell remoto es csh y expande $var antes de llegar a sh -c
+    v = run(c, "ifconfig vtnet1 | grep 'inet '; ifconfig vtnet2 | grep 'inet '; "
+               "ifconfig vtnet3 | grep 'inet '; ifconfig vtnet4 | grep 'inet '")
     print("  interfaces:", v or "SIN IPs")
     loss = run(c, "ping -c 2 -t 3 203.0.113.2 | grep loss")
     print("  ping isp:", loss)

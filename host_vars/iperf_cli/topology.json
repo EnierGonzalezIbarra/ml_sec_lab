@@ -1,0 +1,76 @@
+{
+  "clab": {
+    "kind": "linux",
+    "config_templates": [
+      {
+        "source": "initial",
+        "target": "",
+        "mode": "ns"
+      },
+      {
+        "source": "routing",
+        "target": "",
+        "mode": "ns"
+      },
+      {
+        "source": "hosts",
+        "target": "/etc/hosts",
+        "mode": "shared"
+      }
+    ],
+    "binds": [
+      {
+        "target": "/etc/hosts",
+        "source": "node_files/-shared-hosts",
+        "mode": "ro"
+      }
+    ]
+  },
+  "interfaces": [
+    {
+      "ipv4": "198.51.100.44/28",
+      "pool": "ext",
+      "linkindex": 3,
+      "role": "stub",
+      "type": "lan",
+      "bridge": "topologies_3",
+      "name": "iperf_cli -> cgnat",
+      "ifindex": 1,
+      "ifname": "eth1",
+      "mtu": 1500,
+      "neighbors": [
+        {
+          "ipv4": "198.51.100.34/28",
+          "ifname": "eth3",
+          "node": "cgnat"
+        }
+      ]
+    }
+  ],
+  "box": "networkstatic/iperf3",
+  "role": "host",
+  "mtu": 1500,
+  "_node_config": {
+    "initial": ":ns",
+    "routing": ":ns"
+  },
+  "af": {
+    "ipv4": true
+  },
+  "mgmt": {
+    "ifname": "eth0",
+    "mac": "ca:fe:00:0c:00:00",
+    "ipv4": "192.168.121.112"
+  },
+  "hostname": "clab-topologies-iperf_cli",
+  "routing": {
+    "static": []
+  },
+  "module": [
+    "routing"
+  ],
+  "netlab_ansible_skip_module": [
+    "initial",
+    "routing"
+  ]
+}

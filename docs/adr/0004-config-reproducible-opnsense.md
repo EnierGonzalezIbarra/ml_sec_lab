@@ -41,3 +41,27 @@ demostraron tres modos de fallo no evidentes:
 - La migración al API de OPNsense (colección ansibleguy, AG-2-T2) sustituirá
   las ediciones por string cuando se genere la API key, pero TI-06 seguirá
   siendo la puerta de reproducibilidad.
+
+## Enmienda (2026-11-22): Suricata configurado DIRECTAMENTE
+
+El modelo IDS de OPNsense descartaba los bloques escritos a mano en
+config.xml: un `save()` de los scripts de Suricata (`ids update` →
+`installRules.py`) restauraba los defaults del modelo vacío, y los errores de
+Suricata 8 (divert socket sin ipdivert; paths `opnsense.rules/`) eran
+consecuencia de ese modelo vacío. Hallazgos clave:
+
+- El modelo IDS se carga en configd al ARRANCAR configd; la secuencia válida
+  era escribir config → `service configd restart` → verificar el modelo.
+- Los nombres de rulesets en config.xml NO llevan prefijo (`emerging-scan.rules`,
+  no `et_open.emerging-scan.rules`) — registro en `opnsense/rulesets-available.json`.
+- Suricata 8 exige `%YAML 1.1` en mayúsculas; los sticky buffers van ANTES del
+  `content`; las reglas ET necesitan el set estándar de vars ($HTTP_SERVERS…).
+
+Decisión aplicada: **Suricata se configura directamente** vía
+`opnsense/configure_suricata.py` (ficheros en UFS, persistentes y
+reproducibles vía bootstrap): tarball ET Open → 10 categorías,
+`suricata.yaml` mínimo completo (HOME_NET 172.16.10.0/24, rule-files
+explícitos, eve.json), regla canaria TI-04 y `/etc/rc.conf.d/suricata`
+(pcap en vtnet1). El GUI muestra defaults (cosmético). Evidencia:
+29899 reglas cargadas; alerta canaria `LAB CANARY TI-04` en eve.json.
+

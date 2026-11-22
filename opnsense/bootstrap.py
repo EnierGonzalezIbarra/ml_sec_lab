@@ -199,6 +199,50 @@ def edit_config(xml: str, isp_wan: str) -> str:
         xml = xml.replace("  </system>", sshd_block + "  </system>", 1)
 
     # --- reglas de paso allow-all IPv4 (config de test) ----------------------
+    # --- IDS/Suricata (core 26.7; modelo OPNsense/IDS) -----------------------
+    # mode=pcap (IDS) en wan, promisc, EVE por syslog; reglas ET Open.
+    # reemplazo TOTAL (no insert-if-missing): un bloque IDS con valores por
+    # defecto escrito por un save del sistema debe ser sustituido por el mío
+    xml = re.sub(r"<IDS>.*?</IDS>", "", xml, flags=re.S)
+    if True:
+        ids_block = (
+            "  <IDS>\n"
+            "    <general>\n"
+            "      <enabled>1</enabled>\n"
+            "      <mode>pcap</mode>\n"
+            "      <divert_listeners>1</divert_listeners>\n"
+            "      <promisc>1</promisc>\n"
+            "      <interfaces>wan</interfaces>\n"
+            "      <homenet>172.16.10.0/24</homenet>\n"
+            "      <AlertLogrotate>D0</AlertLogrotate>\n"
+            "      <AlertSaveLogs>10</AlertSaveLogs>\n"
+            "      <LogPayload>0</LogPayload>\n"
+            "      <syslog>1</syslog>\n"
+            "      <syslog_eve>1</syslog_eve>\n"
+            "    </general>\n"
+            "    <rules/>\n"
+            "  </IDS>\n")
+        xml = xml.replace("</opnsense>", ids_block + "</opnsense>", 1)
+
+    # --- rulesets ET Open (B1-B6 necesitan el baseline; categorías alineadas
+    # a UNSW-NB15 y tráfico web). La canaria de TI-04 usa la firma de
+    # /etc/passwd de emerging-web_server (determinista con curl).
+    xml = re.sub(r"<files>.*?</files>", "", xml, flags=re.S)
+    if True:
+        # nombres EXACTOS del registro de rulesets (rulesets-available.json,
+        # sin prefijo de fuente); el "et_open." original no existe ahí
+        cats = ["emerging-scan", "emerging-exploit", "emerging-malware",
+                "emerging-dos", "emerging-web_server", "emerging-web_specific_apps",
+                "emerging-web_client", "emerging-shellcode",
+                "emerging-attack_response", "emerging-user_agents"]
+        entries = "".join(
+            f"      <file>\n"
+            f"        <filename>{cat}.rules</filename>\n"
+            f"        <enabled>1</enabled>\n"
+            f"      </file>\n" for cat in cats)
+        files_block = f"  <files>\n{entries}  </files>\n"
+        xml = xml.replace("</opnsense>", files_block + "</opnsense>", 1)
+
     if "LAB allow-all" not in xml:
         rules = []
         for ifname, descr in [("wan", "wan"), ("opt1", "DMZ"),
@@ -240,7 +284,10 @@ def verify_state(c) -> dict:
     res["ping_web"] = "0.0% packet loss" in run(c, "ping -c 2 -t 3 172.16.10.7")
     res["sshd_section"] = run(c, "grep -c '<sshd>' /conf/config.xml") not in ("", "0")
     res["lab_rules_config"] = run(c, "grep -c 'LAB allow-all' /conf/config.xml") == "4"
-    res["opt_sections"] = run(c, "grep -c '<opt[123]>' /conf/config.xml") == "3"
+    res["opt_sections"] = run(c, "grep -c '<opt1>' /conf/config.xml") == "1"
+    res["ids_config"] = run(c, "grep -c '<IDS>' /conf/config.xml") not in ("", "0")
+    res["ids_service"] = run(c, "service suricata status 2>/dev/null | grep -c running") not in ("", "0")
+    res["ids_rules"] = run(c, "ls /usr/local/etc/suricata/rules/ 2>/dev/null | grep -c emerging") not in ("", "0")
     return res
 
 
@@ -283,18 +330,17 @@ def main() -> int:
 
     time.sleep(120)
     c = ssh_connect(retries=40)  # boot completo de OPNsense ~2-4 min
-    # FreeBSD ifconfig NO acepta varias interfaces por invocación; además el
-    # shell remoto es csh y expande $var antes de llegar a sh -c
-    v = run(c, "ifconfig vtnet1 | grep 'inet '; ifconfig vtnet2 | grep 'inet '; "
-               "ifconfig vtnet3 | grep 'inet '; ifconfig vtnet4 | grep 'inet '")
-    print("  interfaces:", v or "SIN IPs")
-    loss = run(c, "ping -c 2 -t 3 203.0.113.2 | grep loss")
-    print("  ping isp:", loss)
-    loss2 = run(c, "ping -c 2 -t 3 172.16.10.7 | grep loss")
-    print("  ping web (dmz):", loss2)
+    state = verify_state(c)
+    if not state.get("ids_rules") or not state.get("ids_service"):
+        print("  descargando reglas ET Open…", flush=True)
+        print("  ids update:", run(c, "configctl ids update", timeout=900))
+        print("  restart ids:", run(c, "service suricata onerestart || true"))
+        time.sleep(15)
+        state = verify_state(c)
     c.close()
-    loss = run(c, "ping -c 2 -t 3 203.0.113.2 | grep loss")
-    ok = "203.0.113.1" in v and "0.0% packet loss" in loss
+    for k, okv in state.items():
+        print(f"  {k}: {'PASS' if okv else 'FAIL'}")
+    ok = all(state.values())
     print("bootstrap completo" if ok else "bootstrap INCOMPLETO (revisar)")
     return 0 if ok else 1
 

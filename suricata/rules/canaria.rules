@@ -1,0 +1,7 @@
+# Regla canaria Suricata (TI-04 / TS-01)
+# Dispara con tráfico de prueba controlado desde kali hacia web en el lab.
+# SID 1000001: rango privado, no colisiona con ET Open.
+alert tcp any any -> any 80 (msg:"LAB CANARY TI-04 - tráfico de prueba laboratorio"; \
+  sid:1000001; rev:1; classtype:attempted-recon;)
+alert tcp any any -> any 443 (msg:"LAB CANARY TI-04 - tráfico HTTPS de prueba"; \
+  sid:1000002; rev:1; classtype:attempted-recon;)

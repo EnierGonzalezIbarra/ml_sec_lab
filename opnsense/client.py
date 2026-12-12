@@ -177,6 +177,60 @@ class OPNsenseClient:
             raise RuntimeError(f"ids_config: {body.get('status_msg', body)}")
         return body
 
+
+    # --- NAT DNAT (nivel 3: desviar a honeypot) --------------------------
+    def nat_dnat(self, alias_name: str, service_port: int,
+                 honeypot_ip: str) -> dict:
+        """Regla DNAT: origen = alias, destino = honeypot (nivel 3).
+
+        Desvía el tráfico de las IPs del alias hacia el honeypot en el
+        servicio indicado.
+
+        [verificar endpoint exacto de OPNsense NAT /api/firewall/nat/...]
+        """
+        payload = {"nat": {
+            "rule": {
+                "source": alias_name,
+                "destination_port": str(service_port),
+                "target": honeypot_ip,
+                "enabled": "1",
+                "descr": f"respuesta graduada nivel 3 -> {honeypot_ip}",
+            }
+        }}
+        r = self.session.post(
+            self._url("/api/firewall/nat/addItem"),
+            json=payload, timeout=self.timeout)
+        r.raise_for_status()
+        body = r.json()
+        if str(body.get("status", "")).lower() not in ("ok", "done", "successful", ""):
+            raise RuntimeError(f"nat_dnat: {body.get('status_msg', body)}")
+        return body
+
+    # --- regla block (nivel 4: bloqueo acotado y breve) ------------------
+    def rule_block(self, alias_name: str, service_port: int) -> dict:
+        """Regla block: origen = alias, destino = servicio (nivel 4).
+
+        Bloquea el tráfico del alias hacia el servicio. El sensor debe
+        retirar la IP del alias tras el TTL.
+
+        [verificar endpoint exacto de OPNsense reglas /api/firewall/rule/...]
+        """
+        payload = {"rule": {
+            "source": alias_name,
+            "destination_port": str(service_port),
+            "action": "block",
+            "enabled": "1",
+            "descr": f"respuesta graduada nivel 4 (alias {alias_name})",
+        }}
+        r = self.session.post(
+            self._url("/api/firewall/rule/addItem"),
+            json=payload, timeout=self.timeout)
+        r.raise_for_status()
+        body = r.json()
+        if str(body.get("status", "")).lower() not in ("ok", "done", "successful", ""):
+            raise RuntimeError(f"rule_block: {body.get('status_msg', body)}")
+        return body
+
 if __name__ == "__main__":
     cli = OPNsenseClient()
     states = cli.query_states()
